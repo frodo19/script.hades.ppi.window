@@ -3,7 +3,7 @@
 A Kodi add-on that opens the [LibreELEC Hades](https://github.com/hadesdevls/LibreELEC-Hades) player-information
 panel as a window of its own, so it looks the same in every skin and does not replace any Hades or skin file.
 
-Tested on LibreELEC Hades (Kodi 22) with the skin Arctic Fuse 3; not tested elsewhere.
+Tested on LibreELEC Hades 1.3 (Kodi 22) with the skin Arctic Fuse 3; not tested elsewhere.
 
 <p>
   <img src="docs/overview.jpg" width="48%" alt="Overview page">
@@ -18,6 +18,8 @@ Tested on LibreELEC Hades (Kodi 22) with the skin Arctic Fuse 3; not tested else
 - Rounded panel, adjustable colours and opacity, separate colours for the speaker circles and the height channels.
 - Speakers: the layout comes from Hades; a legend tells which speakers get sound, which only render objects (receiver) and which are only declared. The four Atmos / DTS:X height channels (7.1.4 / 5.1.4 assumed) can be switched on in the settings.
 - Restore button for changed picture settings, and the upscaler / Dolby Vision output lists, as in Hades.
+- Dolby Vision page: the brightness graph of the film (where Hades makes it; the panel grows to make room), and the average bitrate of the file next to the live bitrate.
+- Optional per-core CPU load for skins, as the Home window properties `cb1.cores`, `cb1.coresc` and `cb1.cpu` (on by default, can be turned off in the settings).
 - Optional web server for the TinyPPI Mobile app (off by default).
 
 ## Install

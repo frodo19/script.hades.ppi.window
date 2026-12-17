@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<!-- an invisible window with no controls: it only takes the remote's keys while the Hades video analyser is open -->
+	<controls>
+	</controls>
+</window>

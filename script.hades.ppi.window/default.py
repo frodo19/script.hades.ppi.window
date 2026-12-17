@@ -8,8 +8,7 @@ import win
 
 PATH = xbmcaddon.Addon().getAddonInfo('path')
 # the buttons of the window that open a list of Hades: the window goes first, then the list opens over the video
-LISTS = {'dvoutput': 'PlayerControl(HadesDVOutput)', 'upscaler': 'PlayerControl(HadesUpscaler)',
-         'scopes': 'PlayerControl(HadesScopes)'}
+LISTS = {'dvoutput': 'PlayerControl(HadesDVOutput)', 'upscaler': 'PlayerControl(HadesUpscaler)'}
 
 arg = sys.argv[1] if len(sys.argv) > 1 else ''
 if arg == 'reset':
@@ -21,7 +20,17 @@ if arg == 'reset':
         look.reset_look(PATH)
         xbmcgui.Dialog().notification('Hades PPI window', L(32063), xbmcgui.NOTIFICATION_INFO, 3000)
     sys.exit()
-if arg in LISTS:
+if arg == 'scopes':
+    # the analyser has no key of its own on a remote: an invisible window takes OK (next view; the last one
+    # closes it) and Back (closes it); the analyser itself goes through 4 steps: waveform, RGB, parade, closed
+    win._home().setProperty(win.CLOSE, 'true')
+    for _ in range(30):
+        if not win.is_open():
+            break
+        xbmc.sleep(100)
+    import scopes
+    scopes.run(PATH)
+elif arg in LISTS:
     win._home().setProperty(win.CLOSE, 'true')
     for _ in range(30):  # up to 3 s for the window to close
         if not win.is_open():

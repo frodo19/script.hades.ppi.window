@@ -78,13 +78,20 @@ def _aspect(home):
         home.clearProperty('hppi.aspdiff')
 
 
+def _heights():
+    # 0 (off), 2 or 4 height channels; the old on/off setting ('true') meant four
+    v = xbmcaddon.Addon(look.ID).getSetting('atmos_heights')
+    return {'2': 2, '4': 4, 'true': 4}.get(v, 0)
+
+
 def _speakers(home):
-    # hppi.spk is hades.audio.spk; for Atmos / DTS:X (objects, passthrough) the four height channels are added, if the setting says so
+    # hppi.spk is hades.audio.spk; for Atmos / DTS:X (objects, passthrough) the height channels are added, if the setting says so:
+    # two (7.1.2 / 5.1.2: the front pair) or four (7.1.4 / 5.1.4)
     spk = home.getProperty('hades.audio.spk')
     codec = xbmc.getInfoLabel('VideoPlayer.AudioCodec')
-    if spk and xbmcaddon.Addon(look.ID).getSetting('atmos_heights') == 'true' \
-            and (codec in ('truehd_atmos', 'eac3_ddp_atmos') or codec.startswith('dtshd_ma_x')):
-        for ch in ('TFL', 'TFR', 'TBL', 'TBR'):
+    n = _heights()
+    if spk and n and (codec in ('truehd_atmos', 'eac3_ddp_atmos') or codec.startswith('dtshd_ma_x')):
+        for ch in ('TFL', 'TFR', 'TBL', 'TBR')[:n]:
             if ';%s;' % ch not in spk:
                 spk = spk.rstrip(';') + ';%s;' % ch
     if spk:
@@ -132,17 +139,94 @@ def _gpu():
     return load, temp
 
 
+def _read(path):
+    try:
+        with open(path) as f:
+            return f.read().strip()
+    except OSError:
+        return ''
+
+
+def _cpu_mhz():
+    # the average clock of the cores, from cpufreq
+    import glob
+    v = []
+    for f in glob.glob('/sys/devices/system/cpu/cpu[0-9]*/cpufreq/scaling_cur_freq'):
+        t = _read(f)
+        if t.isdigit():
+            v.append(int(t) // 1000)
+    return str(round(sum(v) / len(v))) if v else ''
+
+
+def _gpu_mhz():
+    # AMD: the shader clock (hwmon freq1_input, in Hz, or the starred line of pp_dpm_sclk); Intel: gt_cur_freq_mhz
+    import glob
+    import re
+    for f in glob.glob('/sys/class/drm/card*/device/hwmon/hwmon*/freq1_input'):
+        t = _read(f)
+        if t.isdigit():
+            return str(int(t) // 1000000)
+    for f in glob.glob('/sys/class/drm/card*/device/pp_dpm_sclk'):
+        m = re.search(r'(\d+)\s*[Mm][Hh][Zz]\s*\*', _read(f))
+        if m:
+            return m.group(1)
+    for f in glob.glob('/sys/class/drm/card*/gt_cur_freq_mhz') + glob.glob('/sys/class/drm/card*/gt/gt0/rps_cur_freq_mhz'):
+        t = _read(f)
+        if t.isdigit():
+            return t
+    return ''
+
+
+def _ram_used(home):
+    # "1918 / 7574" -> "1918"
+    t = home.getProperty('hades.sys.memory')
+    return t.split('/')[0].strip() if t else ''
+
+
+# English phrases the core puts into hades.pic.changed that it leaves untranslated (Hungarian only)
+PIC_HU = (
+    ('fényesebb a standard Dolby Visionben', 'fényesebb, mint a standard Dolby Vision'),
+    ('világosabb szabványos Dolby Visionben', 'fényesebb, mint a standard Dolby Vision'),
+    ('brighter in standard Dolby Vision', 'fényesebb, mint a standard Dolby Vision'),
+    ('brighter than mastered', 'fényesebb a masterelt képnél'),
+    ('highlight detail added', 'csúcsfény-részletek hozzáadva'),
+    ('brightness changed', 'a fényesség megváltozott'),
+    ('specks left out', 'pontok kihagyva'),
+    ('black lifted', 'fekete emelve'),
+    ('no trims in the mapping', 'nincsenek trimek a leképezésben'),
+)
+
+
+def _pic_changed(text, hu):
+    if hu:
+        for en, h in PIC_HU:
+            text = text.replace(en, h)
+    return text
+
+
+EXTRA = ('hppi.cpumhz', 'hppi.gpumhz', 'hppi.ramused')
+
+
 def _gpu_loop(w):
     mon = xbmc.Monitor()
     home = _home()
-    while not mon.waitForAbort(1.0):
+    hu = look.language() == 'hu'
+    while True:
         if CURRENT is not w:
             return
+        home.setProperty('hppi.pic.changed', _pic_changed(home.getProperty('hades.pic.changed'), hu))
         load, temp = _gpu()
         if load or temp:
             home.setProperty('hades.sys.gpuread', '1')
             home.setProperty('hades.sys.gpu', load)
             home.setProperty('hades.sys.gputemp', temp)
+        for name, val in zip(EXTRA, (_cpu_mhz(), _gpu_mhz(), _ram_used(home))):
+            if val:
+                home.setProperty(name, val)
+            else:
+                home.clearProperty(name)
+        if mon.waitForAbort(1.0):
+            return
 
 
 def show(path):
@@ -176,6 +260,6 @@ def show(path):
         CURRENT = None
         if VARS is not None:
             VARS.clear(_home())
-        for name in (PROP, SHOW, CHECK, STARTING, CLOSE, 'hades.sys.gpuread', 'hades.sys.gpu', 'hades.sys.gputemp', 'hppi.aspdiff', 'hppi.spk'):
+        for name in (PROP, SHOW, CHECK, STARTING, CLOSE, 'hades.sys.gpuread', 'hades.sys.gpu', 'hades.sys.gputemp', 'hppi.aspdiff', 'hppi.spk') + EXTRA:
             _home().clearProperty(name)
         del w

@@ -1705,8 +1705,8 @@ msgid "MDBList API key (more rating sources in the app)"
 msgstr "MDBList API-kulcs (több értékelés az appban)"
 
 msgctxt "#32074"
-msgid "Show the height channels for Atmos / DTS:X (7.1.4 / 5.1.4 assumed)"
-msgstr "Magassági csatornák kijelzése Atmos / DTS:X hangnál (7.1.4 / 5.1.4 feltételezve)"
+msgid "Height channels for Atmos / DTS:X"
+msgstr "Magassági csatornák kijelzése Atmos / DTS:X hangnál"
 
 msgctxt "#32075"
 msgid "Height channel background (active)"
@@ -1723,3 +1723,23 @@ msgstr "Magassági csatorna szövege (aktív)"
 msgctxt "#32078"
 msgid "Publish per-core CPU load for skins (cb1.cores, cb1.coresc, cb1.cpu)"
 msgstr "Magonkénti CPU-terhelés közzététele a skineknek (cb1.cores, cb1.coresc, cb1.cpu)"
+
+msgctxt "#32079"
+msgid "Off"
+msgstr "Ki"
+
+msgctxt "#32080"
+msgid "2 (7.1.2 / 5.1.2)"
+msgstr "2 (7.1.2 / 5.1.2)"
+
+msgctxt "#32081"
+msgid "4 (7.1.4 / 5.1.4)"
+msgstr "4 (7.1.4 / 5.1.4)"
+
+msgctxt "#32082"
+msgid "Dock the window to the bottom edge"
+msgstr "A ablak a képernyő aljához igazítva"
+
+msgctxt "#32083"
+msgid "Clock speeds and memory in the bottom row"
+msgstr "Órajelek és memória az alsó sorban"

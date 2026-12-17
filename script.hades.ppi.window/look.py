@@ -15,7 +15,7 @@ MEDIA = 'special://home/addons/%s/resources/media/' % ID
 
 TEXT = {
     't_main': 'EEF1F6', 't_label': '8C93A1', 't_value': 'B6BDC9', 't_section': 'A9B6CC',
-    't_accent': 'FFDEB3', 't_warn': 'F2A23C', 't_spk_on': '0D0E12', 't_spk_off': '6C7482', 't_hgt_on': '0D0E12',
+    't_accent': 'FFDEB3', 't_warn': 'F2A23C', 't_ok': '7FD18B', 't_spk_on': '0D0E12', 't_spk_off': '6C7482', 't_hgt_on': '0D0E12',
 }
 # token -> (setting prefix, default RRGGBB)
 BACKGROUNDS = {
@@ -60,6 +60,12 @@ def colour_map(addon):
     else:
         m.update(ln_top='01000000', ln_a='01000000')
     m['bg_border'] = _argb(pick(BORDER[0] + '_color', BORDER[1], BORDER[0] + '_custom'))
+    # the window sits 162 px from the top; docked, like the panel of the CB1 (its glass ends about 8 px above the bottom), and when it grows
+    # for the graph it grows upwards only
+    if addon.getSetting('dock_bottom') == 'true':
+        m.update(ptop='319', gslide='-160')
+    else:
+        m.update(ptop='162', gslide='-80')
     return m
 
 

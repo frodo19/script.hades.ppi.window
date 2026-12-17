@@ -87,6 +87,10 @@ def main():
     mon = Mon()
     lib.ADDON = xbmcaddon.Addon(lib.ID)
     WEB.apply()
+    # the height channels were an on/off setting before: on meant four
+    old = lib.ADDON.getSetting('atmos_heights')
+    if old in ('true', 'false'):
+        lib.ADDON.setSetting('atmos_heights', '4' if old == 'true' else 'off')
     home = xbmcgui.Window(10000)
     held = False   # hades.check.running is ours: the Hades core publishes its values while it is set
     while not mon.waitForAbort(1.0):

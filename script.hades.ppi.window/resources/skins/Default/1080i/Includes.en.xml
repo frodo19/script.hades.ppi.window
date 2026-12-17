@@ -57,8 +57,8 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),codecoff)">Passthrough of this format is turned off in the audio settings</value>
 	</variable>
 	<variable name="WndHadesBarCpuVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.cpu)) + !String.IsEqual(System.CPUTemperature,$LOCALIZE[10005])">$INFO[Window(Home).Property(hades.sys.cpu),,%]$INFO[System.CPUTemperature, · ,]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.cpu))">$INFO[Window(Home).Property(hades.sys.cpu),,%]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.cpu)) + !String.IsEqual(System.CPUTemperature,$LOCALIZE[10005])">[COLOR FF7FD18B]$INFO[Window(Home).Property(hades.sys.cpu),,%][/COLOR]$INFO[System.CPUTemperature, · ,]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.cpu))">[COLOR FF7FD18B]$INFO[Window(Home).Property(hades.sys.cpu),,%][/COLOR]</value>
 		<value condition="!String.IsEqual(System.CPUTemperature,$LOCALIZE[10005])">$INFO[System.CPUTemperature]</value>
 	</variable>
 	<variable name="WndHadesDVAheadVar">
@@ -124,6 +124,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),nodv)">this TV input offers no Dolby Vision</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),edidpart)">the TV's EDID was read only in part</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lloff)">DV Low-Latency only, turned off in the settings</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),signalconverter)">DV Low-Latency and HDMI 1.4b do not go through a display converter</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lldriver)">the output driver cannot send DV Low-Latency</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lltarget)">DV Low-Latency only, its peak or colours cannot be used</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),hdmi14bdriver)">the driver cannot send the HDMI 1.4b signalling</value>
@@ -136,6 +137,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),rate)">the display takes it at 2160p up to 30 Hz only</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),view)">the view settings (zoom, stretch or shift)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),sdrbase)">the SDR base layer could not be composed</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),split)">the menus are in a 3D mode that splits the screen between the eyes</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),hlgbase)">HLG base layer: its RPU declares no PQ picture</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),converter)">the TV is on a DisplayPort output or converter</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),converteroff)">the display converter is turned off in the settings</value>
@@ -174,6 +176,8 @@
 	<variable name="WndHadesInfoDVMenusVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),dv)">Yes: no change of picture mode</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),own)">Left for this video's format</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdrhdr)">Yes: SDR to HDR (not the most faithful)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdrdv)">Yes: SDR video in Dolby Vision too</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdr)">Not in use (kodi.log says why)</value>
 	</variable>
 	<variable name="WndHadesInfoDVStepVar">
@@ -331,6 +335,8 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),pq)">HDR10 (PQ)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),hlg)">HLG</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),hdrgamma)">HDR (gamma)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr) + [String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_RGB) | String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_YCC)]">SDR (BT.2020)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr) + String.IsEqual(Window(Home).Property(hades.out.colorspace),DCI-P3_RGB_D65)">SDR (P3-D65)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr)">SDR</value>
 		<value>not known</value>
 	</variable>
@@ -363,7 +369,7 @@
 		<value>$INFO[Window(Home).Property(hades.src.cll)]</value>
 	</variable>
 	<variable name="WndHadesStripGpuVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gpu))">$INFO[Window(Home).Property(hades.sys.gpu),,%]$INFO[Window(Home).Property(hades.sys.gputemp), · ,]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gpu))">[COLOR FF7FD18B]$INFO[Window(Home).Property(hades.sys.gpu),,%][/COLOR]$INFO[Window(Home).Property(hades.sys.gputemp), · ,]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gputemp))">$INFO[Window(Home).Property(hades.sys.gputemp)]</value>
 		<value>not known</value>
 	</variable>
@@ -422,6 +428,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),ratemode)">Adjust display refresh rate is on, but the display has no mode at the rate of this video (or the whitelist of the display settings leaves it out).</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),dvthisvideo)">To send it as Dolby Vision, choose Dolby Vision with the button below, or in "HDR output (this video)" in the player settings.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr10plusmode)">Its own HDR10+ is more faithful here: choose "Where the display has no HDR10+" in "Play HDR10+ videos as Dolby Vision".</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdrgmp)">Turn on "HDR over HDMI on this Intel graphics" in System > HDR (Expert level); it takes effect from the next start.</value>
 	</variable>
 	<variable name="WndHadesSysFormatVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.pixelformat),rgb)">RGB</value>

@@ -57,8 +57,8 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),codecoff)">Ennek a formátumnak a továbbítása ki van kapcsolva a hangbeállításokban</value>
 	</variable>
 	<variable name="WndHadesBarCpuVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.cpu)) + !String.IsEqual(System.CPUTemperature,$LOCALIZE[10005])">$INFO[Window(Home).Property(hades.sys.cpu),,%]$INFO[System.CPUTemperature, · ,]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.cpu))">$INFO[Window(Home).Property(hades.sys.cpu),,%]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.cpu)) + !String.IsEqual(System.CPUTemperature,$LOCALIZE[10005])">[COLOR FF7FD18B]$INFO[Window(Home).Property(hades.sys.cpu),,%][/COLOR]$INFO[System.CPUTemperature, · ,]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.cpu))">[COLOR FF7FD18B]$INFO[Window(Home).Property(hades.sys.cpu),,%][/COLOR]</value>
 		<value condition="!String.IsEqual(System.CPUTemperature,$LOCALIZE[10005])">$INFO[System.CPUTemperature]</value>
 	</variable>
 	<variable name="WndHadesDVAheadVar">
@@ -124,6 +124,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),nodv)">ez a kijelzőbemenet nem kínál Dolby Visiont</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),edidpart)">a kijelző EDID-jét csak részben olvasták ki</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lloff)">csak DV Low-Latency, a beállításokban kikapcsolva</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),signalconverter)">a DV Low-Latency és a HDMI 1.4b nem megy át kijelzőátalakítón</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lldriver)">a kimeneti illesztő nem tud DV Low-Latencyt küldeni</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lltarget)">csak DV Low-Latency, a csúcsfényereje vagy a színei nem használhatók</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),hdmi14bdriver)">az illesztő nem tudja elküldeni a HDMI 1.4b jelzést</value>
@@ -136,6 +137,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),rate)">a kijelző csak 2160p-n, legfeljebb 30 Hz-en fogadja</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),view)">a nézetbeállítások (nagyítás, nyújtás vagy eltolás)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),sdrbase)">az SDR alapréteget nem sikerült összeállítani</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),split)">a menük olyan 3D módban vannak, amely megosztja a képernyőt a szemek között</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),hlgbase)">HLG alapréteg: az RPU-ja nem jelez PQ képet</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),converter)">a kijelző DisplayPort kimeneten vagy átalakítón van</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),converteroff)">a kijelzőátalakító ki van kapcsolva a beállításokban</value>
@@ -174,6 +176,8 @@
 	<variable name="WndHadesInfoDVMenusVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),dv)">Igen: nincs képmódváltás</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),own)">A videó formátumára hagyva</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdrhdr)">Igen: SDR-ből HDR (nem a leghűbb)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdrdv)">Igen: az SDR videó is Dolby Visionben</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdr)">Nincs használatban (a kodi.log megmondja, miért)</value>
 	</variable>
 	<variable name="WndHadesInfoDVStepVar">
@@ -331,6 +335,8 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),pq)">HDR10 (PQ)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),hlg)">HLG</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),hdrgamma)">HDR (gamma)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr) + [String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_RGB) | String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_YCC)]">SDR (BT.2020)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr) + String.IsEqual(Window(Home).Property(hades.out.colorspace),DCI-P3_RGB_D65)">SDR (P3-D65)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr)">SDR</value>
 		<value>nem ismert</value>
 	</variable>
@@ -363,7 +369,7 @@
 		<value>$INFO[Window(Home).Property(hades.src.cll)]</value>
 	</variable>
 	<variable name="WndHadesStripGpuVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gpu))">$INFO[Window(Home).Property(hades.sys.gpu),,%]$INFO[Window(Home).Property(hades.sys.gputemp), · ,]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gpu))">[COLOR FF7FD18B]$INFO[Window(Home).Property(hades.sys.gpu),,%][/COLOR]$INFO[Window(Home).Property(hades.sys.gputemp), · ,]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gputemp))">$INFO[Window(Home).Property(hades.sys.gputemp)]</value>
 		<value>nem ismert</value>
 	</variable>
@@ -422,6 +428,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),ratemode)">A "Kijelző képfrissítési frekvenciájának igazítása" be van kapcsolva, de a kijelzőnek nincs módja ennek a videónak a frekvenciáján (vagy a kijelzőbeállítások fehérlistája kihagyja).</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),dvthisvideo)">Hogy Dolby Visionként menjen ki, válaszd a Dolby Visiont a lenti gombbal, vagy a lejátszó beállításaiban a "HDR kimenet (ez a videó)" alatt.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr10plusmode)">Itt a saját HDR10+ hűbb: a "HDR10+ videók lejátszása Dolby Visionként" alatt válaszd a "Ahol a kijelzőn nincs HDR10+" lehetőséget.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdrgmp)">Kapcsold be a "HDR over HDMI on this Intel graphics" beállítást a Rendszer > HDR alatt (Szakértő szint); a következő indítástól lép életbe.</value>
 	</variable>
 	<variable name="WndHadesSysFormatVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.pixelformat),rgb)">RGB</value>

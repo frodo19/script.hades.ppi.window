@@ -1705,7 +1705,7 @@ msgid "MDBList API key (more rating sources in the app)"
 msgstr "MDBList API key (more rating sources in the app)"
 
 msgctxt "#32074"
-msgid "Show the height channels for Atmos / DTS:X (7.1.4 / 5.1.4 assumed)"
+msgid "Height channels for Atmos / DTS:X"
 msgstr ""
 
 msgctxt "#32075"
@@ -1722,4 +1722,24 @@ msgstr ""
 
 msgctxt "#32078"
 msgid "Publish per-core CPU load for skins (cb1.cores, cb1.coresc, cb1.cpu)"
+msgstr ""
+
+msgctxt "#32079"
+msgid "Off"
+msgstr ""
+
+msgctxt "#32080"
+msgid "2 (7.1.2 / 5.1.2)"
+msgstr ""
+
+msgctxt "#32081"
+msgid "4 (7.1.4 / 5.1.4)"
+msgstr ""
+
+msgctxt "#32082"
+msgid "Dock the window to the bottom edge"
+msgstr ""
+
+msgctxt "#32083"
+msgid "Clock speeds and memory in the bottom row"
 msgstr ""

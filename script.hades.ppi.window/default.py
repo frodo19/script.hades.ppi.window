@@ -8,7 +8,8 @@ import win
 
 PATH = xbmcaddon.Addon().getAddonInfo('path')
 # the buttons of the window that open a list of Hades: the window goes first, then the list opens over the video
-LISTS = {'dvoutput': 'PlayerControl(HadesDVOutput)', 'upscaler': 'PlayerControl(HadesUpscaler)'}
+LISTS = {'dvoutput': 'PlayerControl(HadesDVOutput)', 'upscaler': 'PlayerControl(HadesUpscaler)',
+         'scopes': 'PlayerControl(HadesScopes)'}
 
 arg = sys.argv[1] if len(sys.argv) > 1 else ''
 if arg == 'reset':

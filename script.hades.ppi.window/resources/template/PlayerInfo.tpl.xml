@@ -16,10 +16,10 @@
 	<controls>
 		<control type="group">
 			<left>80</left>
-			<top>162</top>
+			<top>@@ptop@@</top>
 			<width>1760</width>
 			<height>756</height>
-			<animation effect="slide" end="0,-80" time="0" condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5555) + !String.IsEmpty(Window(Home).Property(hades.l1graph))">Conditional</animation>
+			<animation effect="slide" end="0,@@gslide@@" time="0" condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5555) + !String.IsEmpty(Window(Home).Property(hades.l1graph))">Conditional</animation>
 			<control type="image">
 				<left>-1</left>
 				<top>-1</top>
@@ -198,7 +198,7 @@
 				<aligny>center</aligny>
 				<font>font10</font>
 				<textcolor>@@t_accent@@</textcolor>
-				<label>A beállításaid megváltoztatják a filmhez képest a képet: $INFO[Window(Home).Property(hades.pic.changed)]</label>
+				<label>A beállításaid megváltoztatják a filmhez képest a képet: $INFO[Window(Home).Property(hppi.pic.changed)]$INFO[Window(Home).Property(hades.pic.profile), (Képprofil: ,)]</label>
 				<visible>String.IsEmpty(Window(Home).Property(hades.sum.todo)) + !String.IsEmpty(Window(Home).Property(hades.pic.changed))</visible>
 				<align>left</align>
 				<disabledcolor>40FFFFFF</disabledcolor>
@@ -3069,7 +3069,7 @@
 						<control type="label">
 							<left>0</left>
 							<top>0</top>
-							<width>120</width>
+							<width>150</width>
 							<height>32</height>
 							<aligny>center</aligny>
 							<font>font10</font>
@@ -3082,9 +3082,9 @@
 							<scrollspeed>40</scrollspeed>
 						</control>
 						<control type="label">
-							<left>120</left>
+							<left>150</left>
 							<top>0</top>
-							<width>410</width>
+							<width>380</width>
 							<height>32</height>
 							<align>right</align>
 							<aligny>center</aligny>
@@ -8212,7 +8212,7 @@ Küldött: amit a kijelző kap.</label>
 					<control type="group">
 						<width>530</width>
 						<height>32</height>
-						<visible>String.IsEqual(Window(Home).Property(hades.dv.trims),out)</visible>
+						<visible>String.IsEqual(Window(Home).Property(hades.dv.trims),out) + String.IsEmpty(Window(Home).Property(hades.dv.brighter))</visible>
 						<control type="label">
 							<left>0</left>
 							<top>0</top>
@@ -8238,6 +8238,49 @@ Küldött: amit a kijelző kap.</label>
 							<font>font10</font>
 							<textcolor>@@t_main@@</textcolor>
 							<label>kihagyva a beállítás szerint</label>
+							<scroll estuary="false">true</scroll>
+							<disabledcolor>40FFFFFF</disabledcolor>
+							<selectedcolor>FFFFB70F</selectedcolor>
+							<scrollspeed>40</scrollspeed>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<bottom>0</bottom>
+							<width>530</width>
+							<height>1</height>
+							<texture colordiffuse="@@bg_card@@">colors-white.png</texture>
+							<aspectratio>stretch</aspectratio>
+						</control>
+					</control>
+					<control type="group">
+						<width>530</width>
+						<height>32</height>
+						<visible>!String.IsEmpty(Window(Home).Property(hades.dv.brighter))</visible>
+						<control type="label">
+							<left>0</left>
+							<top>0</top>
+							<width>300</width>
+							<height>32</height>
+							<aligny>center</aligny>
+							<font>font10</font>
+							<textcolor>@@t_label@@</textcolor>
+							<label>Fényesebb (jelenet / küldött)</label>
+							<align>left</align>
+							<disabledcolor>40FFFFFF</disabledcolor>
+							<selectedcolor>FFFFB70F</selectedcolor>
+							<scroll estuary="false">true</scroll>
+							<scrollspeed>40</scrollspeed>
+						</control>
+						<control type="label">
+							<left>300</left>
+							<top>0</top>
+							<width>230</width>
+							<height>32</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>font10</font>
+							<textcolor>@@t_main@@</textcolor>
+							<label>$INFO[Window(Home).Property(hades.dv.brighter),, nits]</label>
 							<scroll estuary="false">true</scroll>
 							<disabledcolor>40FFFFFF</disabledcolor>
 							<selectedcolor>FFFFB70F</selectedcolor>
@@ -8324,6 +8367,49 @@ Küldött: amit a kijelző kap.</label>
 							<font>font10</font>
 							<textcolor>@@t_main@@</textcolor>
 							<label>L1 HDR10+-ból, tónusgörbével</label>
+							<scroll estuary="false">true</scroll>
+							<disabledcolor>40FFFFFF</disabledcolor>
+							<selectedcolor>FFFFB70F</selectedcolor>
+							<scrollspeed>40</scrollspeed>
+						</control>
+						<control type="image">
+							<left>0</left>
+							<bottom>0</bottom>
+							<width>530</width>
+							<height>1</height>
+							<texture colordiffuse="@@bg_card@@">colors-white.png</texture>
+							<aspectratio>stretch</aspectratio>
+						</control>
+					</control>
+					<control type="group">
+						<width>530</width>
+						<height>32</height>
+						<visible>String.IsEqual(Window(Home).Property(hades.dv.origin),hdr10plusfits)</visible>
+						<control type="label">
+							<left>0</left>
+							<top>0</top>
+							<width>60</width>
+							<height>32</height>
+							<aligny>center</aligny>
+							<font>font10</font>
+							<textcolor>@@t_label@@</textcolor>
+							<label>RPU</label>
+							<align>left</align>
+							<disabledcolor>40FFFFFF</disabledcolor>
+							<selectedcolor>FFFFB70F</selectedcolor>
+							<scroll estuary="false">true</scroll>
+							<scrollspeed>40</scrollspeed>
+						</control>
+						<control type="label">
+							<left>60</left>
+							<top>0</top>
+							<width>470</width>
+							<height>32</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>font10</font>
+							<textcolor>@@t_main@@</textcolor>
+							<label>L1 HDR10+-ból, a jelenet belefér: ahogy masterelték</label>
 							<scroll estuary="false">true</scroll>
 							<disabledcolor>40FFFFFF</disabledcolor>
 							<selectedcolor>FFFFB70F</selectedcolor>
@@ -13619,7 +13705,7 @@ Küldött: amit a kijelző kap.</label>
 								<aligny>center</aligny>
 								<font>font10</font>
 								<textcolor>@@t_label@@</textcolor>
-								<label>Még jelzi</label>
+								<label>Még kijelzi</label>
 								<align>left</align>
 								<disabledcolor>40FFFFFF</disabledcolor>
 								<selectedcolor>FFFFB70F</selectedcolor>
@@ -14065,20 +14151,20 @@ Küldött: amit a kijelző kap.</label>
 				<left>44</left>
 				<top>686</top>
 				<animation effect="slide" end="0,160" time="0" condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5555) + !String.IsEmpty(Window(Home).Property(hades.l1graph))">Conditional</animation>
-				<width>890</width>
+				<width>910</width>
 				<height>60</height>
 				<orientation>horizontal</orientation>
-				<itemgap>22</itemgap>
+				<itemgap>37</itemgap>
 				<usecontrolcoords>true</usecontrolcoords>
 				<visible>!String.IsEmpty(Player.Process(videodvoutputchoice))</visible>
 				<control type="group">
-					<width>150</width>
+					<width>180</width>
 					<height>60</height>
 					<visible>!String.IsEmpty(Window(Home).Property(hades.sys.cpu)) | !String.IsEmpty(System.CPUTemperature)</visible>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>150</width>
+						<width>180</width>
 						<height>24</height>
 						<aligny>center</aligny>
 						<font>font10</font>
@@ -14092,8 +14178,23 @@ Küldött: amit a kijelző kap.</label>
 					</control>
 					<control type="label">
 						<left>0</left>
+						<top>0</top>
+						<width>180</width>
+						<height>24</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>@@t_value@@</textcolor>
+						<label>$INFO[Window(Home).Property(hppi.cpumhz),, MHz]</label>
+						<align>right</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll estuary="false">true</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
 						<top>24</top>
-						<width>150</width>
+						<width>180</width>
 						<height>34</height>
 						<aligny>center</aligny>
 						<font>font12</font>
@@ -14127,6 +14228,21 @@ Küldött: amit a kijelző kap.</label>
 					</control>
 					<control type="label">
 						<left>0</left>
+						<top>0</top>
+						<width>180</width>
+						<height>24</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>@@t_value@@</textcolor>
+						<label>$INFO[Window(Home).Property(hppi.gpumhz),, MHz]</label>
+						<align>right</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll estuary="false">true</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
 						<top>24</top>
 						<width>180</width>
 						<height>34</height>
@@ -14142,13 +14258,13 @@ Küldött: amit a kijelző kap.</label>
 					</control>
 				</control>
 				<control type="group">
-					<width>120</width>
+					<width>180</width>
 					<height>60</height>
 					<visible>!String.IsEmpty(Window(Home).Property(hades.sys.memorypct))</visible>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>120</width>
+						<width>180</width>
 						<height>24</height>
 						<aligny>center</aligny>
 						<font>font10</font>
@@ -14162,12 +14278,27 @@ Küldött: amit a kijelző kap.</label>
 					</control>
 					<control type="label">
 						<left>0</left>
+						<top>0</top>
+						<width>180</width>
+						<height>24</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>@@t_value@@</textcolor>
+						<label>$INFO[Window(Home).Property(hppi.ramused),, MB]</label>
+						<align>right</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll estuary="false">true</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
 						<top>24</top>
-						<width>120</width>
+						<width>180</width>
 						<height>34</height>
 						<aligny>center</aligny>
 						<font>font12</font>
-						<textcolor>@@t_main@@</textcolor>
+						<textcolor>@@t_ok@@</textcolor>
 						<label>$INFO[Window(Home).Property(hades.sys.memorypct),,%]</label>
 						<align>left</align>
 						<disabledcolor>40FFFFFF</disabledcolor>
@@ -14177,18 +14308,18 @@ Küldött: amit a kijelző kap.</label>
 					</control>
 				</control>
 				<control type="group">
-					<width>160</width>
+					<width>250</width>
 					<height>60</height>
-					<visible>!String.IsEmpty(Window(Home).Property(hades.play.dropped))</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.play.dropped)) | !String.IsEmpty(Window(Home).Property(hades.play.skipped))</visible>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>160</width>
+						<width>250</width>
 						<height>24</height>
 						<aligny>center</aligny>
 						<font>font10</font>
 						<textcolor>@@t_label@@</textcolor>
-						<label>[B][UPPERCASE]Dobott[/UPPERCASE][/B]</label>
+						<label>[B][UPPERCASE]Dobott/Kihagyott[/UPPERCASE][/B]</label>
 						<align>left</align>
 						<disabledcolor>40FFFFFF</disabledcolor>
 						<selectedcolor>FFFFB70F</selectedcolor>
@@ -14198,52 +14329,34 @@ Küldött: amit a kijelző kap.</label>
 					<control type="label">
 						<left>0</left>
 						<top>24</top>
-						<width>160</width>
+						<width>250</width>
 						<height>34</height>
 						<aligny>center</aligny>
 						<font>font12</font>
 						<textcolor>@@t_main@@</textcolor>
-						<label>$INFO[Window(Home).Property(hades.play.dropped)]</label>
+						<label>$INFO[Window(Home).Property(hades.play.dropped)] / $INFO[Window(Home).Property(hades.play.skipped)]</label>
 						<align>left</align>
 						<disabledcolor>40FFFFFF</disabledcolor>
 						<selectedcolor>FFFFB70F</selectedcolor>
 						<scroll estuary="false">true</scroll>
 						<scrollspeed>40</scrollspeed>
-					</control>
-				</control>
-				<control type="group">
-					<width>160</width>
-					<height>60</height>
-					<visible>!String.IsEmpty(Window(Home).Property(hades.play.skipped))</visible>
-					<control type="label">
-						<left>0</left>
-						<top>0</top>
-						<width>160</width>
-						<height>24</height>
-						<aligny>center</aligny>
-						<font>font10</font>
-						<textcolor>@@t_label@@</textcolor>
-						<label>[B][UPPERCASE]Kihagyott[/UPPERCASE][/B]</label>
-						<align>left</align>
-						<disabledcolor>40FFFFFF</disabledcolor>
-						<selectedcolor>FFFFB70F</selectedcolor>
-						<scroll estuary="false">true</scroll>
-						<scrollspeed>40</scrollspeed>
+						<visible>String.IsEqual(Window(Home).Property(hades.play.dropped),0) + String.IsEqual(Window(Home).Property(hades.play.skipped),0)</visible>
 					</control>
 					<control type="label">
 						<left>0</left>
 						<top>24</top>
-						<width>160</width>
+						<width>250</width>
 						<height>34</height>
 						<aligny>center</aligny>
 						<font>font12</font>
-						<textcolor>@@t_main@@</textcolor>
-						<label>$INFO[Window(Home).Property(hades.play.skipped)]</label>
+						<textcolor>@@t_warn@@</textcolor>
+						<label>$INFO[Window(Home).Property(hades.play.dropped)] / $INFO[Window(Home).Property(hades.play.skipped)]</label>
 						<align>left</align>
 						<disabledcolor>40FFFFFF</disabledcolor>
 						<selectedcolor>FFFFB70F</selectedcolor>
 						<scroll estuary="false">true</scroll>
 						<scrollspeed>40</scrollspeed>
+						<visible>![String.IsEqual(Window(Home).Property(hades.play.dropped),0) + String.IsEqual(Window(Home).Property(hades.play.skipped),0)]</visible>
 					</control>
 				</control>
 				<align>left</align>
@@ -14252,20 +14365,20 @@ Küldött: amit a kijelző kap.</label>
 				<left>44</left>
 				<top>686</top>
 				<animation effect="slide" end="0,160" time="0" condition="String.IsEqual(Window(Home).Property(HadesPlayerInfoPage),5555) + !String.IsEmpty(Window(Home).Property(hades.l1graph))">Conditional</animation>
-				<width>1672</width>
+				<width>910</width>
 				<height>60</height>
 				<orientation>horizontal</orientation>
-				<itemgap>150</itemgap>
+				<itemgap>37</itemgap>
 				<usecontrolcoords>true</usecontrolcoords>
 				<visible>!!String.IsEmpty(Player.Process(videodvoutputchoice))</visible>
 				<control type="group">
-					<width>150</width>
+					<width>180</width>
 					<height>60</height>
 					<visible>!String.IsEmpty(Window(Home).Property(hades.sys.cpu)) | !String.IsEmpty(System.CPUTemperature)</visible>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>150</width>
+						<width>180</width>
 						<height>24</height>
 						<aligny>center</aligny>
 						<font>font10</font>
@@ -14279,8 +14392,23 @@ Küldött: amit a kijelző kap.</label>
 					</control>
 					<control type="label">
 						<left>0</left>
+						<top>0</top>
+						<width>180</width>
+						<height>24</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>@@t_value@@</textcolor>
+						<label>$INFO[Window(Home).Property(hppi.cpumhz),, MHz]</label>
+						<align>right</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll estuary="false">true</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
 						<top>24</top>
-						<width>150</width>
+						<width>180</width>
 						<height>34</height>
 						<aligny>center</aligny>
 						<font>font12</font>
@@ -14314,6 +14442,21 @@ Küldött: amit a kijelző kap.</label>
 					</control>
 					<control type="label">
 						<left>0</left>
+						<top>0</top>
+						<width>180</width>
+						<height>24</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>@@t_value@@</textcolor>
+						<label>$INFO[Window(Home).Property(hppi.gpumhz),, MHz]</label>
+						<align>right</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll estuary="false">true</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
 						<top>24</top>
 						<width>180</width>
 						<height>34</height>
@@ -14329,13 +14472,13 @@ Küldött: amit a kijelző kap.</label>
 					</control>
 				</control>
 				<control type="group">
-					<width>120</width>
+					<width>180</width>
 					<height>60</height>
 					<visible>!String.IsEmpty(Window(Home).Property(hades.sys.memorypct))</visible>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>120</width>
+						<width>180</width>
 						<height>24</height>
 						<aligny>center</aligny>
 						<font>font10</font>
@@ -14349,12 +14492,27 @@ Küldött: amit a kijelző kap.</label>
 					</control>
 					<control type="label">
 						<left>0</left>
+						<top>0</top>
+						<width>180</width>
+						<height>24</height>
+						<aligny>center</aligny>
+						<font>font10</font>
+						<textcolor>@@t_value@@</textcolor>
+						<label>$INFO[Window(Home).Property(hppi.ramused),, MB]</label>
+						<align>right</align>
+						<disabledcolor>40FFFFFF</disabledcolor>
+						<selectedcolor>FFFFB70F</selectedcolor>
+						<scroll estuary="false">true</scroll>
+						<scrollspeed>40</scrollspeed>
+					</control>
+					<control type="label">
+						<left>0</left>
 						<top>24</top>
-						<width>120</width>
+						<width>180</width>
 						<height>34</height>
 						<aligny>center</aligny>
 						<font>font12</font>
-						<textcolor>@@t_main@@</textcolor>
+						<textcolor>@@t_ok@@</textcolor>
 						<label>$INFO[Window(Home).Property(hades.sys.memorypct),,%]</label>
 						<align>left</align>
 						<disabledcolor>40FFFFFF</disabledcolor>
@@ -14364,18 +14522,18 @@ Küldött: amit a kijelző kap.</label>
 					</control>
 				</control>
 				<control type="group">
-					<width>160</width>
+					<width>250</width>
 					<height>60</height>
-					<visible>!String.IsEmpty(Window(Home).Property(hades.play.dropped))</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(hades.play.dropped)) | !String.IsEmpty(Window(Home).Property(hades.play.skipped))</visible>
 					<control type="label">
 						<left>0</left>
 						<top>0</top>
-						<width>160</width>
+						<width>250</width>
 						<height>24</height>
 						<aligny>center</aligny>
 						<font>font10</font>
 						<textcolor>@@t_label@@</textcolor>
-						<label>[B][UPPERCASE]Dobott[/UPPERCASE][/B]</label>
+						<label>[B][UPPERCASE]Dobott/Kihagyott[/UPPERCASE][/B]</label>
 						<align>left</align>
 						<disabledcolor>40FFFFFF</disabledcolor>
 						<selectedcolor>FFFFB70F</selectedcolor>
@@ -14385,52 +14543,34 @@ Küldött: amit a kijelző kap.</label>
 					<control type="label">
 						<left>0</left>
 						<top>24</top>
-						<width>160</width>
+						<width>250</width>
 						<height>34</height>
 						<aligny>center</aligny>
 						<font>font12</font>
 						<textcolor>@@t_main@@</textcolor>
-						<label>$INFO[Window(Home).Property(hades.play.dropped)]</label>
+						<label>$INFO[Window(Home).Property(hades.play.dropped)] / $INFO[Window(Home).Property(hades.play.skipped)]</label>
 						<align>left</align>
 						<disabledcolor>40FFFFFF</disabledcolor>
 						<selectedcolor>FFFFB70F</selectedcolor>
 						<scroll estuary="false">true</scroll>
 						<scrollspeed>40</scrollspeed>
-					</control>
-				</control>
-				<control type="group">
-					<width>160</width>
-					<height>60</height>
-					<visible>!String.IsEmpty(Window(Home).Property(hades.play.skipped))</visible>
-					<control type="label">
-						<left>0</left>
-						<top>0</top>
-						<width>160</width>
-						<height>24</height>
-						<aligny>center</aligny>
-						<font>font10</font>
-						<textcolor>@@t_label@@</textcolor>
-						<label>[B][UPPERCASE]Kihagyott[/UPPERCASE][/B]</label>
-						<align>left</align>
-						<disabledcolor>40FFFFFF</disabledcolor>
-						<selectedcolor>FFFFB70F</selectedcolor>
-						<scroll estuary="false">true</scroll>
-						<scrollspeed>40</scrollspeed>
+						<visible>String.IsEqual(Window(Home).Property(hades.play.dropped),0) + String.IsEqual(Window(Home).Property(hades.play.skipped),0)</visible>
 					</control>
 					<control type="label">
 						<left>0</left>
 						<top>24</top>
-						<width>160</width>
+						<width>250</width>
 						<height>34</height>
 						<aligny>center</aligny>
 						<font>font12</font>
-						<textcolor>@@t_main@@</textcolor>
-						<label>$INFO[Window(Home).Property(hades.play.skipped)]</label>
+						<textcolor>@@t_warn@@</textcolor>
+						<label>$INFO[Window(Home).Property(hades.play.dropped)] / $INFO[Window(Home).Property(hades.play.skipped)]</label>
 						<align>left</align>
 						<disabledcolor>40FFFFFF</disabledcolor>
 						<selectedcolor>FFFFB70F</selectedcolor>
 						<scroll estuary="false">true</scroll>
 						<scrollspeed>40</scrollspeed>
+						<visible>![String.IsEqual(Window(Home).Property(hades.play.dropped),0) + String.IsEqual(Window(Home).Property(hades.play.skipped),0)]</visible>
 					</control>
 				</control>
 				<align>left</align>
@@ -14547,10 +14687,33 @@ Küldött: amit a kijelző kap.</label>
 				<disabledcolor>40FFFFFF</disabledcolor>
 				<pulseonselect>no</pulseonselect>
 			</control>
+			<!-- the video analyser of Hades (Shift+V there, a button of the OSD of Estuary only): a faint hint above the
+			     window, reached with the Up arrow from the tabs; shown only where its expert setting is on -->
+			<control type="button" id="5570">
+				<left>1568</left>
+				<top>86</top>
+				<width>185</width>
+				<height>34</height>
+				<font>font10</font>
+				<textoffsetx>0</textoffsetx>
+				<align>center</align>
+				<aligny>center</aligny>
+				<textcolor>88FFFFFF</textcolor>
+				<focusedcolor>FF0D0E12</focusedcolor>
+				<label>↑ Videóelemző</label>
+				<texturefocus@@sb@@ colordiffuse="@@bg_sel@@">@@stex@@</texturefocus>
+				<texturenofocus />
+				<onleft>noop</onleft>
+				<onright>noop</onright>
+				<onup>noop</onup>
+				<ondown>5550</ondown>
+				<onclick>RunScript(script.hades.ppi.window,scopes)</onclick>
+				<visible>Player.HasVideo + System.GetBool(videoplayer.hadesscopes)</visible>
+				<pulseonselect>no</pulseonselect>
+			</control>
 			<control type="grouplist" id="5550">
-    <onleft>noop</onleft>
-    <onright>noop</onright>
-    <onup>noop</onup>
+    <onleft>5559</onleft>
+    <onright>5556</onright>
 				<right>44</right>
 				<top>18</top>
 				<width>1000</width>
@@ -14558,7 +14721,8 @@ Küldött: amit a kijelző kap.</label>
 				<align>right</align>
 				<orientation>horizontal</orientation>
 				<itemgap>4</itemgap>
-				<onup>Close</onup>
+				<onup condition="Control.IsVisible(5570)">5570</onup>
+				<onup condition="!Control.IsVisible(5570)">Close</onup>
 				<ondown condition="Control.IsVisible(5562)">5562</ondown>
 				<ondown condition="Control.IsVisible(5563)">5563</ondown>
 				<ondown condition="Control.IsVisible(5561) + !Control.IsVisible(5562) + !Control.IsVisible(5563)">5561</ondown>

@@ -1,62 +1,71 @@
-# script.hades.ppi.window
+# Hades PPI window
 
-Hades player information as a self-contained **Kodi add-on window**, for the LibreELEC **Hades** build (Kodi 22).
+A Kodi add-on that opens the [LibreELEC Hades](https://github.com/hadesdevls/LibreELEC-Hades) player-information
+panel as a window of its own, so it looks the same in every skin. The panel itself needs no Hades or skin file; the
+optional [skin install](#skin-install) adds the video analyser look, the brightness graph and the fonts.
 
-The add-on shows the Hades player info (video, Dolby Vision, audio, system, playback) as its own window, in place of the Hades pages. It brings its own textures, strings and fonts, so the main window looks the same in every skin. It also provides the look of the Hades **video analyser** and a "brightness of the film" graph card for Dolby Vision.
+Tested on LibreELEC Hades (Kodi 22) with the skins Arctic Fuse 3, Estuary MOD V6 and an Arctic Zephyr Resurrection mod, and
+on the stock Estuary (without the skin install, which a system skin does not allow).
 
-Everything works with a **remote control only**: no keyboard is needed for any step below.
+<p>
+  <img src="docs/overview.jpg" width="48%" alt="Overview page">
+  <img src="docs/dolby-vision.jpg" width="48%" alt="Dolby Vision page">
+</p>
 
-## Requirements
+## What it does
 
-- LibreELEC with the Hades build (Kodi 22)
-- A skin you installed yourself, if you want the analyser look and the same fonts in the main window (see [Skin install](#skin-install))
+- Shows the Hades pages (video analyser, overview, video, Dolby Vision, sound, system, playback) with Hades' own values and texts. Left/Right on the tab bar wraps around.
+- English and Hungarian texts: automatic by the language of Kodi, or chosen in the add-on settings (anything but Hungarian is shown in English). The English texts are the original Hades ones.
+- Bind a key to `RunScript(script.hades.ppi.window)` (for example with Keymap Editor). The same key or Back closes it. Everything can be used with a remote control only.
+- Rounded panel, adjustable colours and opacity, separate colours for the speaker circles and the height channels.
+- Speakers: the layout comes from Hades; a legend tells which speakers get sound, which only render objects (receiver) and which are only declared. The four Atmos / DTS:X height channels (7.1.4 / 5.1.4 assumed) can be switched on in the settings.
+- Restore button for changed picture settings, and the upscaler / Dolby Vision output lists, as in Hades. The "output of this video" row at the bottom is on every page.
+- **Video analyser** tab (first tab, with a small "OK" hint while focused): opens the Hades video analyser. Its plate and frame follow the colours and outline of the panel and have their own settings (colour, opacity, frame, position at the bottom or the top).
+- **Dolby Vision** tab: shown for a Dolby Vision film, or while Hades converts (HDR10 / HDR10+ ... to Dolby Vision). The page has the brightness graph of the film (where Hades makes it; see [Known limits](#known-limits)) and the average bitrate of the file next to the live bitrate.
+- Optional per-core CPU load for skins, as the Home window properties `cb1.cores`, `cb1.coresc` and `cb1.cpu` (on by default, can be turned off in the settings).
+- Optional web server for the TinyPPI Mobile app (off by default).
 
 ## Install
 
-1. Download `script.hades.ppi.window-<version>.zip` from the [Releases](../../releases) page.
-2. Kodi: Add-ons → Install from zip file.
-3. Restart Kodi.
-
-## Use
-
-- The window opens from the player information of Hades during playback.
-- Pages (tab bar): **Video analyser**, **Overview**, **Video**, **Dolby Vision**, **Audio**, **System**, **Playback**. Left/Right moves between the tabs and wraps around. A small "OK" hint shows next to the focused Video analyser tab.
-- The **Dolby Vision** tab is shown for a Dolby Vision film, or while Hades converts (HDR10 / HDR10+ ... to Dolby Vision).
-- The row at the bottom ("Output of this video") selects the Dolby Vision output; it is available on every page.
-
-## Settings
-
-| Category | What it holds |
-|---|---|
-| Backgrounds | Colours and transparency of the panel and of the analyser plate and frame |
-| Text colours | Colours of the texts |
-| Advanced | Further options |
-| Mobile app | TinyPPI Mobile compatible interface |
-| **Analyser in the skin** | The two buttons that put the analyser look and the fonts into the skin in use, or remove them |
+Download the add-on zip from [Releases](../../releases), then in Kodi: Add-ons > Install from zip file. Restart Kodi after an update.
 
 ## Skin install
 
-Kodi takes the **video analyser window**, the **core player-info page** and the **fonts** of an add-on window from the **skin in use**, not from the add-on. So the add-on has to put a few files into the skin's folder. Use *Analyser in the skin → put into the skin in use* (and restart Kodi afterwards):
+Kodi takes the video analyser window, the player-information page of the Hades core and the fonts of an add-on window
+**from the skin in use**, not from the add-on. To get the full look, the add-on puts a few files into that skin's
+folder. Use the add-on settings > **Analyser in the skin** > put into the skin in use, then **restart Kodi**. Press it
+again after an update of the add-on and in every skin you switch to.
 
-| What | Why |
+| What is written | Why |
 |---|---|
-| `DialogHadesScopes.xml` | The analyser window is a skin window. Without it the analyser has the Hades default look and the colour/layout settings do not apply. |
+| `DialogHadesScopes.xml` | The analyser is a skin window. Without this file it has the Hades default look and the analyser settings do not apply. |
 | `DialogHadesPlayerInfo.xml` (made empty) | The core draws the brightness graph only while its own player-info page is open. Emptying it lets the core draw the graph under this add-on's window. Without it the graph card of the Dolby Vision page does not appear. |
-| `hppi-Inter-*.ttf` and `hppi_font*` entries in `Font.xml` | Kodi does not load the add-on's own fonts for its window. Without them the window uses the skin's fonts, and the layout differs from skin to skin. |
+| `hppi-Inter-*.ttf` and `hppi_font*` entries in the skin's `Font.xml` | Kodi does not load the add-on's own fonts for its window, it resolves font names in the skin. Without them the window uses the skin's fonts, and the layout differs from skin to skin. |
 
-A skin file that was there before is saved as `*.hppi-backup`. *Remove* restores it and takes the fonts and the `Font.xml` entries out. Keymap files are never touched. Press the button again after updating the add-on and in every skin you switch to.
+A skin file that was there before is kept next to the new one as `*.hppi-backup`; **remove** in the same category restores it and takes the fonts and the `Font.xml` entries out. Keymap files are never touched.
 
-### Skins where it does not work
+**Where it does not work:** the folder of a system skin is read-only, for example the stock Estuary of LibreELEC. The button
+then shows a message and changes nothing. Skins you installed yourself work. Without the skin install the analyser has the
+default Hades look, the graph card does not appear, and the main window uses the skin's own fonts (its layout can look
+different from skin to skin). Nothing is broken or half-written.
 
-The folder of a **system skin is read-only**, for example the stock **Estuary** of LibreELEC. The button then shows a message and **changes nothing**. Skins you installed yourself (Arctic Fuse 3, Estuary MOD, Zephyr mods and so on) work.
+## Known limits
 
-If the add-on cannot write into the skin: the analyser has the default Hades look, the brightness graph card does not appear, and the main window uses the skin's own fonts, so its layout can look different. Nothing is broken or half-written.
+- Needs Hades: the values come from the `hades.*` properties of its core.
+- The brightness graph shows only the part already played for network (NFS/SMB) files, because that is how the core records it; for local files it reads ahead. HDR10 brightness is shown by the video analyser.
+- While the window is open, the Kodi seek bar is closed when it appears on left/right.
+- The key that opens the panel is not set by the add-on.
 
-## Notes
+## Thanks
 
-- The brightness graph shows only the part already played for network (NFS/SMB) files, because that is how the core records it. For local files it reads ahead.
-- HDR10 brightness is shown by the video analyser, not by the graph card.
+- **[LibreELEC Hades](https://github.com/hadesdevls/LibreELEC-Hades)** (hadesdevls): the player-information panel,
+  its values and its texts are theirs; this add-on only shows them in a window of its own. Without Hades there would
+  be nothing to show.
+- **[TinyPPI Mobile](https://github.com/CE-Repo/tinyppi-mobile)** (jamal2367) and the TinyPPI add-on: the idea of a
+  separate view of the player information, and the app the optional server is made for.
+- **Kodi / Team Kodi** and the skin **Estuary**, from which the panel is derived.
+- **[Inter](https://github.com/rsms/inter)** (The Inter Project Authors): the font of the window.
 
-## License
+## Licence
 
-GPL-2.0-only. The bundled Inter fonts are under the SIL Open Font License 1.1.
+GPL-2.0-only; see `LICENSE` and `NOTICE.md`.

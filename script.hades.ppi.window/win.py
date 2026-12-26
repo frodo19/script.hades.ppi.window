@@ -15,6 +15,8 @@ STARTING = 'hades_ppi_window.starting'  # a press is opening the window already 
 # The core of Hades publishes the hades.* properties only while a player information window is shown,
 # or while this property of the Home window is 1 (meant for add-ons; the GPU readings are not part of it).
 CHECK = 'hades.check.running'
+REQUEST = 'hades.info.request.hades-ppi-window'  # Hades 3.0: asks the core for the details, renewed every second (it ends after 3 s)
+API = 'hades.info.api'
 # the keys that open the window close it too: O, and the key of the keymap files that is bound to it.
 # The Down arrow is not here: it moves to the buttons below, and closes the window from the last one (see the template).
 KEYS = (0xF04F, 0xF06F)
@@ -27,6 +29,7 @@ FORWARD = {
 
 CURRENT = None
 VARS = None
+CORE = []  # the player information of the core is open under the window
 _logged = 0
 
 
@@ -214,6 +217,8 @@ def _gpu_loop(w):
     while True:
         if CURRENT is not w:
             return
+        if home.getProperty(API) == '1':
+            home.setProperty(REQUEST, '1')
         home.setProperty('hppi.pic.changed', _pic_changed(home.getProperty('hades.pic.changed'), hu))
         load, temp = _gpu()
         if load or temp:
@@ -243,8 +248,22 @@ def show(path):
     w = None
     try:
         look.generate(path)
+        try:
+            import skinfile
+            if skinfile.panel_hidden() and xbmc.getCondVisibility('Player.HasVideo'):
+                if not xbmc.getCondVisibility('Window.IsVisible(hadesplayerinfo)'):
+                    xbmc.executebuiltin('ActivateWindow(hadesplayerinfo)')
+                    for _ in range(20):
+                        if xbmc.getCondVisibility('Window.IsVisible(hadesplayerinfo)'):
+                            break
+                        xbmc.sleep(100)
+                CORE.append(1)
+        except Exception as e:
+            xbmc.log('script.hades.ppi.window: core panel: %r' % (e,), xbmc.LOGWARNING)
         VARS = hvars.Vars(look.includes_file(path))
         _home().setProperty(CHECK, '1')
+        if _home().getProperty(API) == '1':
+            _home().setProperty(REQUEST, '1')
         xbmc.sleep(500)  # the core publishes its values; then the variables are worked out from them
         VARS.publish(_home())
         _aspect(_home())
@@ -258,8 +277,11 @@ def show(path):
         w.doModal()
     finally:
         CURRENT = None
+        if CORE:
+            del CORE[:]
+            xbmc.executebuiltin('Dialog.Close(hadesplayerinfo,true)')
         if VARS is not None:
             VARS.clear(_home())
-        for name in (PROP, SHOW, CHECK, STARTING, CLOSE, 'hades.sys.gpuread', 'hades.sys.gpu', 'hades.sys.gputemp', 'hppi.aspdiff', 'hppi.spk') + EXTRA:
+        for name in (PROP, SHOW, CHECK, REQUEST, STARTING, CLOSE, 'hades.sys.gpuread', 'hades.sys.gpu', 'hades.sys.gputemp', 'hppi.aspdiff', 'hppi.spk') + EXTRA:
             _home().clearProperty(name)
         del w

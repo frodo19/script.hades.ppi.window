@@ -101,6 +101,10 @@ def main():
                 clear_cpu(home)
         except Exception as e:
             lib.log('cpu property error: %s' % e, xbmc.LOGWARNING)
+        if (xbmc.getCondVisibility('Window.IsVisible(hadesscopes) + Player.HasVideo') and not home.getProperty('hades_ppi_window.open')
+                and not home.getProperty('hades_ppi_window.keys')):
+            home.setProperty('hades_ppi_window.keys', '1')  # the remote of the video analyser (scopeskeys.py)
+            xbmc.executebuiltin('RunScript(script.hades.ppi.window,scopeskeys)')
         want = lib.ADDON.getSetting('web_enabled') == 'true' and xbmc.getCondVisibility('Player.HasVideo')
         if want and not held:
             home.setProperty('hades.check.running', '1')

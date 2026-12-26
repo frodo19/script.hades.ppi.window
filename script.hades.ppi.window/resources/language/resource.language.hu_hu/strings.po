@@ -1743,3 +1743,55 @@ msgstr "A ablak a képernyő aljához igazítva"
 msgctxt "#32083"
 msgid "Clock speeds and memory in the bottom row"
 msgstr "Órajelek és memória az alsó sorban"
+
+msgctxt "#32090"
+msgid "Analyser look: put in the skin in use"
+msgstr "Elemző kinézete: a használt skinbe"
+
+msgctxt "#32091"
+msgid "Analyser look: remove from the skin"
+msgstr "Elemző kinézete: eltávolítás a skinből"
+
+msgctxt "#32092"
+msgid "Analyser look put in %s (press again after changing the colours)"
+msgstr "Az elemző kinézete a(z) %s skinben (a színek átállítása után nyomd meg újra)"
+
+msgctxt "#32093"
+msgid "The folder of the skin %s cannot be written (a system skin). Use a skin that you installed yourself."
+msgstr "A(z) %s skin mappája nem írható (rendszerskin). Használj egy általad telepített skint."
+
+msgctxt "#32094"
+msgid "Analyser look removed from %s"
+msgstr "Az elemző kinézete eltávolítva a(z) %s skinből"
+
+msgctxt "#32095"
+msgid "Analyser at the bottom, also where Hades puts it at the top (put it in the skin again after changing)"
+msgstr "Elemző lent, ott is, ahol a Hades fentre teszi (átállítás után tedd be újra a skinbe)"
+
+msgctxt "#32120"
+msgid "Analyser: background colour"
+msgstr "Elemző: háttér színe"
+
+msgctxt "#32121"
+msgid "As the panel"
+msgstr "A panelé"
+
+msgctxt "#32122"
+msgid "Analyser: background opacity"
+msgstr "Elemző: háttér átlátszatlansága"
+
+msgctxt "#32123"
+msgid "Analyser: frame"
+msgstr "Elemző: keret"
+
+msgctxt "#32124"
+msgid "Analyser: frame colour"
+msgstr "Elemző: keret színe"
+
+msgctxt "#32125"
+msgid "Analyser: frame opacity"
+msgstr "Elemző: keret átlátszatlansága"
+
+msgctxt "#32130"
+msgid "Analyser in the skin"
+msgstr "Elemző a skinben"

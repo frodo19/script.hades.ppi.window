@@ -15,6 +15,8 @@ This project is not affiliated with or endorsed by Hades, LibreELEC or Team Kodi
 **Fonts**: Inter (Regular, Bold), Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter), SIL Open
 Font License 1.1. Bundled unmodified. The licence text is included next to the
 fonts: `resources/skins/Default/fonts/LICENSE.txt`.
+When the user presses the skin install button, the two Inter files are copied unmodified into the fonts folder of the
+skin in use (as `hppi-Inter-*.ttf`) and the "remove" button deletes them again; the licence applies to these copies too.
 
 **Mobile-app server** (`web.py`, `media.py`): an independent implementation of the HTTP/JSON interface of the TinyPPI
 Mobile app (https://github.com/CE-Repo/tinyppi-mobile: `/api/hello`, `/api/state`, `/api/stream`, `/api/history`).

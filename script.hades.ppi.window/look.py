@@ -60,12 +60,12 @@ def colour_map(addon):
     else:
         m.update(ln_top='01000000', ln_a='01000000')
     m['bg_border'] = _argb(pick(BORDER[0] + '_color', BORDER[1], BORDER[0] + '_custom'))
-    # the window sits 162 px from the top; docked, like the panel of the CB1 (its glass ends about 8 px above the bottom), and when it grows
-    # for the graph it grows upwards only
+    # the panel (1824 x 796) sits 124 px from the top, as in the player information of Hades; docked, like the panel of the CB1
+    # (its glass ends about 8 px above the bottom)
     if addon.getSetting('dock_bottom') == 'true':
-        m.update(ptop='319', gslide='-160')
+        m.update(ptop='276')
     else:
-        m.update(ptop='162', gslide='-80')
+        m.update(ptop='124')
     return m
 
 
@@ -86,10 +86,66 @@ def includes_file(path):
                         'Includes.en.xml' if language() == 'en' else 'Includes.xml')
 
 
+FONTS = ('font10', 'font12', 'font20_title', 'font32', 'font37', 'font_flag')
+FONT_MARK = '<!-- hppi-fonts -->'
+
+
+def skin_font_files():
+    """(Font.xml, the fonts folder) of the skin in use, or (None, None)."""
+    import xml.etree.ElementTree as ET
+    try:
+        root = xbmcaddon.Addon(xbmc.getSkinDir()).getAddonInfo('path')
+        res = list(ET.parse(os.path.join(root, 'addon.xml')).getroot().iter('res'))
+        pick = [r for r in res if r.get('default') == 'true'] or [r for r in res if r.get('aspect') == '16:9'] or res
+        return os.path.join(root, pick[0].get('folder'), 'Font.xml'), os.path.join(root, 'fonts')
+    except Exception:
+        return None, None
+
+
+def fonts_installed():
+    """The fonts of the add-on are in the skin in use (put there by the install button)."""
+    fx, fd = skin_font_files()
+    try:
+        with open(fx, encoding='utf-8') as f:
+            return FONT_MARK in f.read() and os.path.exists(os.path.join(fd, 'hppi-Inter-Regular.ttf'))
+    except Exception:
+        return False
+
+
+def font_map():
+    on = fonts_installed()
+    return {'fn_' + n: ('hppi_' + n if on else n) for n in FONTS}
+
+
+def render(template, path):
+    """A template of resources/template with the colours of the settings."""
+    addon = xbmcaddon.Addon(ID)
+    m = colour_map(addon)
+    m.update(font_map())
+    m['okframe'] = MEDIA + 'ok-frame.png'
+    # the analyser at the bottom: while the core has put it at the top it slides down; otherwise this never holds
+    m['sbottom'] = 'Window.IsVisible(hadesscopes)' if addon.getSetting('scopes_bottom') == 'true' else 'String.IsEqual(Window.Property(hades.scopes.size),none)'
+    # the plate of the analyser and its frame: their own settings (the colour of the panel unless chosen)
+    def _pc(name, default):
+        try:
+            return max(0, min(100, int(addon.getSetting(name))))
+        except ValueError:
+            return default
+    back = _hex(addon.getSetting('scopes_back_color'))
+    m['sback'] = '%02X%s' % (round(_pc('scopes_back_alpha', 65) * 255 / 100), back or m['bg_main'][2:])
+    fr = _hex(addon.getSetting('scopes_frame_color')) or 'FFFFFF'
+    m['sring'] = MEDIA + 'scopes-ring.png'
+    m['sframe'] = '%02X%s' % (round(_pc('scopes_frame_alpha', 55) * 255 / 100) if addon.getSetting('scopes_frame') != 'false' else 0, fr)
+    with open(os.path.join(path, 'resources', 'template', template), encoding='utf-8') as f:
+        return re.sub(r'@@(\w+)@@', lambda g: m.get(g.group(1), ''), f.read())
+
+
 def generate(path):
     """Write PlayerInfo.xml from the template and the settings; returns True when it was written."""
     addon = xbmcaddon.Addon(ID)
     m = colour_map(addon)
+    m.update(font_map())
+    m['okframe'] = MEDIA + 'ok-frame.png'
     with open(os.path.join(path, 'resources', 'template', 'PlayerInfo.tpl.en.xml' if language(addon) == 'en' else 'PlayerInfo.tpl.xml'), encoding='utf-8') as f:
         text = f.read()
     text = re.sub(r'@@(\w+)@@', lambda g: m.get(g.group(1), ''), text)

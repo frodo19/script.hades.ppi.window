@@ -29,11 +29,6 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),mlp)">MLP</value>
 		<value>$INFO[Window(Home).Property(hades.audio.format)]</value>
 	</variable>
-	<variable name="WndHadesAudioCodecVar">
-		<value condition="Window.IsActive(fullscreenvideo)">$MAP[WndHadesAltAudioMap, VideoPlayer.AudioCodec]</value>
-		<value condition="Window.IsActive(visualisation)">$MAP[WndHadesAltAudioMap, MusicPlayer.Codec]</value>
-		<value>$MAP[WndHadesAltAudioMap, ListItem.AudioCodec]</value>
-	</variable>
 	<variable name="WndHadesAudioDeclByVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.declsrc),repeater) + !String.IsEmpty(Window(Home).Property(hades.audio.declby))"> (the device between this PC and $INFO[Window(Home).Property(hades.audio.declby)])</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.declsrc),repeater)"> (the device between this PC and the display)</value>
@@ -47,10 +42,15 @@
 	</variable>
 	<variable name="WndHadesAudioDeclRoomVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.declroom))">; its speakers: $INFO[Window(Home).Property(hades.audio.declroom)]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.declnoroom))">; it does not say which speakers it has</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.declnoroom))">; its speakers are not reported</value>
+	</variable>
+	<variable name="WndHadesAudioDeclTitleVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.declpositions))">Declared</value>
+		<value>Speakers</value>
 	</variable>
 	<variable name="WndHadesAudioDeclVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.decl))">accepts up to $INFO[Window(Home).Property(hades.audio.decl)]$VAR[WndHadesAudioDeclByVar]$VAR[WndHadesAudioDeclRoomVar]$VAR[WndHadesAudioObjectsSaidVar]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.declpositions))">$INFO[Window(Home).Property(hades.audio.declpositions)]$VAR[WndHadesAudioDeclByVar]$VAR[WndHadesAudioDeclRoomVar]$VAR[WndHadesAudioObjectsSaidVar]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.decl))">Declared $INFO[Window(Home).Property(hades.audio.decl)]$VAR[WndHadesAudioDeclByVar]$VAR[WndHadesAudioDeclRoomVar]$VAR[WndHadesAudioObjectsSaidVar]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.declwhy),none)">none: its EDID declares no speakers$VAR[WndHadesAudioObjectsSaidVar]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.declwhy),other)">not read: the sound goes to another output$VAR[WndHadesAudioObjectsSaidVar]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.declwhy),otherdisplay)">not read: the sound goes to another display$VAR[WndHadesAudioObjectsSaidVar]</value>
@@ -59,36 +59,39 @@
 	<variable name="WndHadesAudioObjectsSaidVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.objects),yes)">; the receiver renders the objects there, heights included</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.objects),noheights)">; the receiver renders the objects; it declares no heights</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.audio.objects),notdeclared)">; the receiver does not declare the objects: the bed alone</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.objects),notdeclared)">; the receiver does not declare object support: bed only</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.objects),notknown)">; objects: if the receiver decodes them</value>
 	</variable>
 	<variable name="WndHadesAudioObjectsVar">
 		<value>$INFO[Player.Process(audiobedlayout),bed , + ]$INFO[Player.Process(audio.object.count),, objects]</value>
 	</variable>
 	<variable name="WndHadesAudioOutVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.format),binaural)">$LOCALIZE[67450]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),none)">no audio output</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),syncdisplay)">PCM, decoded ($LOCALIZE[13510]: $LOCALIZE[305])</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),passthroughoff)">PCM, decoded (Passthrough is turned off in the audio settings)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),codecoff)">PCM, decoded (Passthrough of this format is turned off in the audio settings)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),notdeclared)">PCM, decoded ($LOCALIZE[67553])</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm)">PCM, decoded</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),bitstream)">$VAR[WndHadesAudioBitstreamVar]$VAR[WndHadesAudioBitstreamHowVar, (,)]</value>
-		<value>not known</value>
+		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesAudioSentVar">
 		<value>$INFO[Window(Home).Property(hades.audio.sent)]$INFO[Window(Home).Property(hades.audio.fold),; ,]$INFO[Window(Home).Property(hades.audio.folddrop),; , left out]</value>
 	</variable>
 	<variable name="WndHadesAudioSignalVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),bitstream)">IEC 61937, $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.audio.bits),float)">PCM, $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz], float</value>
-		<value>PCM, $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz]$INFO[Window(Home).Property(hades.audio.bits),$COMMA , bits]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.bits),float)">$VAR[WndHadesPcmFormatVar], $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz], float</value>
+		<value>$VAR[WndHadesPcmFormatVar], $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz]$INFO[Window(Home).Property(hades.audio.bits),$COMMA , bits]</value>
 	</variable>
 	<variable name="WndHadesAudioWhyVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),syncdisplay)">Sync playback to display is on</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),passthroughoff)">Passthrough is turned off in the audio settings</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),codecoff)">Passthrough of this format is turned off in the audio settings</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),notdeclared)">$LOCALIZE[67553]</value>
 	</variable>
 	<variable name="WndHadesAvVar">
-		<value condition="String.IsEqual(Window(Home).Property(hades.av.state),together)">together$INFO[Window(Home).Property(hades.av.offset), (, ms)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.av.state),together)">in sync$INFO[Window(Home).Property(hades.av.offset), (, ms)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.av.state),late)">picture late$INFO[Window(Home).Property(hades.av.offset), (, ms)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.av.state),early)">picture early$INFO[Window(Home).Property(hades.av.offset), (, ms)]</value>
 	</variable>
@@ -108,7 +111,7 @@
 	</variable>
 	<variable name="WndHadesConnTakesVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.conn.takes))">$INFO[Window(Home).Property(hades.conn.takes)]</value>
-		<value>not known</value>
+		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesDVAheadVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.ahead),yes)">$LOCALIZE[107]</value>
@@ -118,7 +121,7 @@
 		<value condition="[String.IsEqual(Window(Home).Property(hades.dv.state),native) | String.IsEqual(Window(Home).Property(hades.dv.state),hdr10) | String.IsEqual(Window(Home).Property(hades.dv.state),sdr)] + !String.IsEmpty(Window(Home).Property(hades.dv.layers))">$VAR[WndHadesDVLayersShortVar]</value>
 	</variable>
 	<variable name="WndHadesDVCardProfileVar">
-		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision) + !String.IsEmpty(VideoPlayer.HdrDetail)">Profile $INFO[VideoPlayer.HdrDetail,P]</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision) + !String.IsEmpty(VideoPlayer.HdrDetail)">Profile $INFO[VideoPlayer.HdrDetail]</value>
 		<value>$VAR[WndHadesSourceFormatVar]</value>
 	</variable>
 	<variable name="WndHadesDVCardVar">
@@ -128,23 +131,27 @@
 	<variable name="WndHadesDVCmSentVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),2)">v2.9 (TV with display management 2)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),3)">v2.9 (TV with display management 3)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v29)">v2.9 (its v4.0 part cannot be carried)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v40added)">v2.9 + v4.0 added (the setting)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v29)">v2.9 (its v4.0 part cannot be sent)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v40added)">v2.9 + v4.0 added (your setting)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v40auto)">v2.9 + v4.0 added (automatic: mastered brighter than the TV)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v40auto2)">v2.9 + v4.0 added (automatic 2: no trims in the video)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v29set)">v2.9 (the setting)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v29set)">v2.9 (your setting)</value>
 	</variable>
 	<variable name="WndHadesDVDisplayVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),standard)">Dolby Vision Standard (TV-led)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),legacy)">DV Standard, HDMI 1.4b signalling</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),invalid)">Dolby Vision, data not valid</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),lowlatency)">DV without the Standard mode</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),part)">unknown: EDID read in part</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),invalid)">Dolby Vision, invalid data</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),lowlatency)">DV without Standard mode</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),part)">unknown: EDID partly read</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),none)">no Dolby Vision</value>
 	</variable>
 	<variable name="WndHadesDVL2Var">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.l2),0)">none</value>
 		<value>$INFO[Window(Home).Property(hades.dv.l2)]$INFO[Window(Home).Property(hades.dv.l2targets),: , nits]</value>
+	</variable>
+	<variable name="WndHadesDVL5MadeVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.l5origin),measured)">$LOCALIZE[67791]</value>
+		<value>L5 from Hades</value>
 	</variable>
 	<variable name="WndHadesDVL6Var">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.l6),none)">not given</value>
@@ -166,10 +173,12 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.layers),BL)">BL</value>
 	</variable>
 	<variable name="WndHadesDVLinkFullVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency) + String.IsEqual(Window(Home).Property(hades.dv.signal),rgb)">RGB, 8 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency)">YCbCr 4:2:2, 12 bits</value>
 		<value>RGB 8 bits, no dithering (DV 4:2:2 12 bits)</value>
 	</variable>
 	<variable name="WndHadesDVLinkVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency) + String.IsEqual(Window(Home).Property(hades.dv.signal),rgb)">RGB, 8 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency)">YCbCr 4:2:2, 12 bits</value>
 		<value>RGB 8-bit, DV 12-bit 4:2:2</value>
 	</variable>
@@ -186,24 +195,24 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),choice)">another output was chosen for this video</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),dualhdr)">its own HDR10+ was chosen over its Dolby Vision</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),stereo)">Dolby Vision is not sent in 3D: each view is rebuilt</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),failed)">failed; tried again with a later video</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),edid)">EDID not readable; tried with the next video</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),failed)">failed; will retry with a later video</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),edid)">EDID unreadable; will retry with the next video</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),display)">this TV input has no Dolby Vision Standard</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),unread)">A block that Hades cannot use</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),unread)">Data that Hades cannot use</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),nodv)">this TV input offers no Dolby Vision</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),edidpart)">the TV's EDID was read only in part</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),edidpart)">only part of the TV's EDID was read</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lloff)">DV Low-Latency only, turned off in the settings</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),signalconverter)">DV Low-Latency and HDMI 1.4b do not go through a display converter</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),signalconverter)">$LOCALIZE[66291]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lldriver)">the output driver cannot send DV Low-Latency</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lltarget)">DV Low-Latency only, its peak or colours cannot be used</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),hdmi14bdriver)">the driver cannot send the HDMI 1.4b signalling</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),legacy)">older DV signalling (HDMI 1.4b), not sent</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),invalid)">the TV's Dolby Vision data is not valid</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),invalid)">the TV's Dolby Vision data is invalid</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),output)">the video output does not support it</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),range)">the TV cannot select the RGB range (NVIDIA)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),mode)">the output mode is not 3840x2160 at 24 to 60 Hz</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),refresh)">the refresh rate is fixed outside 24 to 60 Hz</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),rate)">the display takes it at 2160p up to 30 Hz only</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),rate)">the display supports it at 2160p up to 30 Hz only</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),view)">the view settings (zoom, stretch or shift)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),split)">the menus are in a 3D mode that splits the screen between the eyes</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),sdrbase)">the SDR base layer could not be composed</value>
@@ -214,7 +223,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),converteroff)">the display converter is turned off in the settings</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),converterunlisted)">this display converter is not known to work</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),sink)">the TV is driven as DVI (no HDMI InfoFrames)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),frl)">the HDMI link runs in FRL mode; it needs TMDS</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),frl)">the HDMI link is in FRL mode; TMDS is needed</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),link)">the link cannot carry this mode in 8-bit RGB</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),driveredid)">the graphics driver rejects this TV's DV block</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),refused)">refused by the driver (see the kernel log)</value>
@@ -228,7 +237,7 @@
 	</variable>
 	<variable name="WndHadesDVTransportVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency)">Low-Latency, mapped by Hades (4:2:2, 12 bits)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),source) + String.IsEqual(Window(Home).Property(hades.dv.signal),ipt)">As licensed players send (IPT)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),source) + String.IsEqual(Window(Home).Property(hades.dv.signal),ipt)">Like licensed players (IPT)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),source) + String.IsEqual(Window(Home).Property(hades.dv.signal),ictcp)">As composed (ICtCp)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),source)">As composed (YCbCr)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),fallback) + String.IsEqual(Window(Home).Property(hades.dv.composer),reshaping)">Converted to BT.2020 (libplacebo's reshaping)</value>
@@ -239,20 +248,33 @@
 	<variable name="WndHadesEyeVar">
 		<value>$INFO[Window(Home).Property(hades.out.eye)]$INFO[Window(Home).Property(hades.video.eye), (, in the video)]</value>
 	</variable>
+	<variable name="WndHadesFilmCodecVar">
+		<value>$MAP[WndHadesCodecMap, VideoPlayer.VideoCodec]</value>
+	</variable>
+	<variable name="WndHadesFilmResolutionVar">
+		<value>$MAP[WndHadesResolutionMap, VideoPlayer.VideoResolution]</value>
+	</variable>
+	<variable name="WndHadesFilmSoundCodecVar">
+		<value condition="Player.HasVideo">$MAP[WndHadesAltAudioMap, VideoPlayer.AudioCodec]</value>
+		<value>$MAP[WndHadesAltAudioMap, MusicPlayer.Codec]</value>
+	</variable>
+	<variable name="WndHadesFilmSubtitleCodecVar">
+		<value>$MAP[WndHadesCodecMap, VideoPlayer.SubtitleCodec]</value>
+	</variable>
 	<variable name="WndHadesHdrWhyVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),noprop)">the connector has no HDR property</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),noedid)">the display's identification could not be read</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),nostatic)">the display declares no HDR</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),noeotf)">the display does not declare this kind of HDR</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),noblob) | String.IsEqual(Window(Home).Property(hades.sum.arg),notqueued)">the graphics driver did not take the HDR metadata</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),noblob) | String.IsEqual(Window(Home).Property(hades.sum.arg),notqueued)">the graphics driver did not accept the HDR metadata</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),setting)">HDR is turned off in the display settings</value>
 	</variable>
 	<variable name="WndHadesInfoDVMenusVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),dv)">Yes: no change of picture mode</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdrhdr)">Yes: SDR to HDR (not the most faithful)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdrdv)">Yes: SDR video in Dolby Vision too</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),own)">Left for this video's format</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdr)">Not in use (kodi.log says why)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),own)">Yes, but not for this video</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdr)">Not in use (see kodi.log)</value>
 	</variable>
 	<variable name="WndHadesInfoDVStepVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.step)) + !String.IsEmpty(Window(Home).Property(hades.dv.guistep))">level $INFO[Window(Home).Property(hades.dv.step)], $INFO[Window(Home).Property(hades.dv.guistep)] with GUI</value>
@@ -271,9 +293,9 @@
 	</variable>
 	<variable name="WndHadesOutAdaptVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),brighter)">Yes: brighter than the display$INFO[Window(Home).Property(hades.out.adaptpeaks), (, nits)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),always)">Yes: always (the setting)$INFO[Window(Home).Property(hades.out.adaptpeaks), (, nits)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),always)">Yes: always (your setting)$INFO[Window(Home).Property(hades.out.adaptpeaks), (, nits)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),notbrighter)">No: not brighter than the display</value>
-		<value>No (kodi.log says why)</value>
+		<value>No (see kodi.log)</value>
 	</variable>
 	<variable name="WndHadesOutCllVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.cll),none)">not given</value>
@@ -281,42 +303,43 @@
 	</variable>
 	<variable name="WndHadesOutColorspaceVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.colour))">$INFO[Window(Home).Property(hades.out.colour)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),Default)">default (by the mode)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),Default)">default for this mode</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_RGB)">BT.2020 RGB</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_YCC)">BT.2020 YCbCr</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),DCI-P3_RGB_D65)">P3-D65 RGB</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.colorspace))">$INFO[Window(Home).Property(hades.out.colorspace)]</value>
-		<value>not known</value>
+		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesOutContentVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),cinema)">Cinema</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),game)">Game</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),graphics)">Computer graphics</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),photo)">Photo</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),none)">Not said</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),none)">None</value>
 	</variable>
 	<variable name="WndHadesOutDepthVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),dv) + String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency) + String.IsEqual(Window(Home).Property(hades.dv.signal),rgb)">RGB, 8 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),dv) + String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency)">YCbCr 4:2:2, 12 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),dv)">8 bits (12-bit DV inside)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link) + String.IsEqual(Window(Home).Property(hades.out.depthwhy),setting)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (8-bit RGB setting)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link) + String.IsEqual(Window(Home).Property(hades.out.depthwhy),link)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (all the link carries)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (as the driver says)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),reported)">$INFO[Window(Home).Property(hades.out.depth)] bits (as the driver says)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link) + String.IsEqual(Window(Home).Property(hades.out.depthwhy),link)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (link limit)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (reported by driver)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),reported)">$INFO[Window(Home).Property(hades.out.depth)] bits (reported by driver)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),fixed)">$INFO[Window(Home).Property(hades.out.depth)] bits (fixed)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),upto)">up to $INFO[Window(Home).Property(hades.out.depth)] bits; the driver chooses</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),driver)">the driver chooses</value>
-		<value>not known</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),upto)">up to $INFO[Window(Home).Property(hades.out.depth)] bits; set by the driver</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),driver)">set by the driver</value>
+		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesOutDisplayVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.display))">$INFO[Window(Home).Property(hades.out.display)]</value>
-		<value>not known</value>
+		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesOutFbVar">
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.plane),video)">video on a plane of its own</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.plane),video)">video on its own plane</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.fbdepth),16f)">RGB 16-bit float$INFO[Window(Home).Property(hades.out.fbformat), (,)]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.fbdepth))">RGB $INFO[Window(Home).Property(hades.out.fbdepth)] bits$INFO[Window(Home).Property(hades.out.fbformat), (,)]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.fbformat))">$INFO[Window(Home).Property(hades.out.fbformat)]</value>
-		<value>not known</value>
+		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesOutHdr10PlusCurveVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.hdr10plus.anchors),0)">none</value>
@@ -339,7 +362,7 @@
 	</variable>
 	<variable name="WndHadesOutStereo3DByVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),chosen)">, chosen for 3D</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),notpossible)">, 3D choice not possible</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),notpossible)">, 3D choice unavailable</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),notchecked)">, HDR in 3D not checked yet</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),hdrworks)">, checked: HDR works</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),nohdr)">, checked: no HDR in 3D</value>
@@ -357,13 +380,14 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sbs) + !String.IsEmpty(Window(Home).Property(hades.out.stereo3d))">3D side-by-side, $VAR[WndHadesOutStereo3DVar]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),other) + !String.IsEmpty(Window(Home).Property(hades.out.stereo3d))">3D, $VAR[WndHadesOutStereo3DVar]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),fp)">Frame packing: both eyes in full</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),tab)">Top-and-bottom (half), told to the display</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sbs)">Side-by-side (half), told to the display</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),overunder)">Over/under, not told: set the display to 3D by hand</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sidebyside)">Side by side, not told: set the display to 3D by hand</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),tab)">Top-and-bottom (half), with 3D signal</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sbs)">Side-by-side (half), with 3D signal</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),overunder)">Over/under, no 3D signal: switch the display to 3D</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sidebyside)">Side by side, no 3D signal: switch the display to 3D</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),other)">Another 3D layout</value>
 	</variable>
 	<variable name="WndHadesOvAudioOutVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.format),binaural)">$LOCALIZE[67450]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm)">PCM, decoded</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.path))">$VAR[WndHadesAudioOutVar]</value>
 	</variable>
@@ -373,7 +397,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.state),hdr10) + String.IsEqual(Window(Home).Property(hades.dv.hdr10plus),yes)">Rebuilt, sent as HDR10+</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.state),hdr10)">Rebuilt, sent as HDR10</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.state),sdr)">Rebuilt, mapped to SDR</value>
-		<value>Ordinary, no Dolby Vision</value>
+		<value>Without Dolby Vision</value>
 	</variable>
 	<variable name="WndHadesOvDecodingVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.video.decoding),hw)">Graphics card$INFO[Window(Home).Property(hades.video.api), (,)]</value>
@@ -392,15 +416,20 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.sum.vbadge))">$INFO[Window(Home).Property(hades.sum.vbadge)]</value>
 		<value>$VAR[WndHadesSourceFormatVar]</value>
 	</variable>
+	<variable name="WndHadesOvFilmLineVar">
+		<value condition="String.IsEmpty(VideoPlayer.VideoCodec)">$INFO[Window(Home).Property(hades.video.bitrate),, Mb/s]</value>
+		<value>$VAR[WndHadesFilmCodecVar]$INFO[Window(Home).Property(hades.video.bitrate),$COMMA , Mb/s]</value>
+	</variable>
 	<variable name="WndHadesOvFilmSoundVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.sum.abadge))">$INFO[Window(Home).Property(hades.sum.abadge)]</value>
-		<value>$VAR[WndHadesAudioCodecVar]</value>
+		<value>$VAR[WndHadesFilmSoundCodecVar]</value>
 	</variable>
 	<variable name="WndHadesOvGpuVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.gpufilm))">$INFO[Window(Home).Property(hades.dv.gpufilm),, ms]$INFO[Window(Home).Property(hades.dv.headroomfilm), (, ms spare)]</value>
 		<value>$INFO[Window(Home).Property(hades.dv.gpu),, ms with this panel]</value>
 	</variable>
 	<variable name="WndHadesOvLinkVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),dv) + String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency) + String.IsEqual(Window(Home).Property(hades.dv.signal),rgb)">RGB, 8 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),dv) + String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency)">YCbCr 4:2:2, 12 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),dv)">DV 12-bit in RGB 8-bit</value>
 		<value>$VAR[WndHadesOutDepthVar]</value>
@@ -409,7 +438,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),fp)">$INFO[Window(Home).Property(hades.out.mode3d)], 3D frame packing</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),tab)">$INFO[Window(Home).Property(hades.out.mode3d)], 3D top-and-bottom</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sbs)">$INFO[Window(Home).Property(hades.out.mode3d)], 3D side-by-side</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),overunder) | String.IsEqual(Window(Home).Property(hades.out.stereo),sidebyside)">$INFO[Window(Home).Property(hades.out.mode3d)], 3D not told</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),overunder) | String.IsEqual(Window(Home).Property(hades.out.stereo),sidebyside)">$INFO[Window(Home).Property(hades.out.mode3d)], no 3D signal</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),other)">$INFO[Window(Home).Property(hades.out.mode3d)], 3D</value>
 		<value>$INFO[Window(Home).Property(hades.out.mode)]</value>
 	</variable>
@@ -425,7 +454,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr) + [String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_RGB) | String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_YCC)]">SDR (BT.2020)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr) + String.IsEqual(Window(Home).Property(hades.out.colorspace),DCI-P3_RGB_D65)">SDR (P3-D65)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr)">SDR</value>
-		<value>not known</value>
+		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesOvSignallingVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.vsif),hdmi14b)">HDMI 1.4b vendor InfoFrame</value>
@@ -433,29 +462,38 @@
 	</variable>
 	<variable name="WndHadesOvSoundSignalVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),bitstream)">$VAR[WndHadesAudioBitstreamVar]$INFO[VideoPlayer.AudioChannels(DefaultLayout),$COMMA ]$INFO[Window(Home).Property(hades.audio.srcrate),$COMMA , kHz]</value>
-		<value>$VAR[WndHadesAudioSignalVar]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.bits),float)">PCM, $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz], float</value>
+		<value>PCM, $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz]$INFO[Window(Home).Property(hades.audio.bits),$COMMA , bits]</value>
 	</variable>
 	<variable name="WndHadesOvSubtitlesVar">
-		<value condition="VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage) + !String.IsEqual(VideoPlayer.SubtitlesLanguage,und)">$INFO[VideoPlayer.SubtitlesLanguage]$VAR[WndHadesSubtitleCodecVar, (,)]</value>
-		<value condition="VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled">$LOCALIZE[305]$VAR[WndHadesSubtitleCodecVar, (,)]</value>
+		<value condition="VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitleLanguageEx) + !String.IsEqual(VideoPlayer.SubtitlesLanguage,und)">$INFO[VideoPlayer.SubtitleLanguageEx]$VAR[WndHadesFilmSubtitleCodecVar, (,)]</value>
+		<value condition="VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled">$LOCALIZE[305]$VAR[WndHadesFilmSubtitleCodecVar, (,)]</value>
 		<value>Off</value>
 	</variable>
 	<variable name="WndHadesPanelValuesVar">
-		<value condition="Skin.HasSetting(HadesPanelAllValues)">Brightness of the film</value>
+		<value condition="Skin.HasSetting(HadesPanelAllValues)">Film brightness</value>
 		<value>$LOCALIZE[67404]</value>
 	</variable>
 	<variable name="WndHadesPathDecodeVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.video.decoding))">$VAR[WndHadesOvDecodingVar]</value>
 		<value condition="!String.IsEmpty(Player.Process(videodecoder))">$INFO[Player.Process(videodecoder)]$VAR[WndHadesVideoHWDecoderVar, (,)]</value>
-		<value>not known</value>
+		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesPathHealthVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.shown))">Last 10 s: $INFO[Window(Home).Property(hades.dv.shown),, frames]$INFO[Window(Home).Property(hades.dv.notshown),$COMMA , failed]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.play.dropped))">Dropped $INFO[Window(Home).Property(hades.play.dropped)], Skipped $INFO[Window(Home).Property(hades.play.skipped)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.ev.lost))">$LOCALIZE[67409]: $INFO[Window(Home).Property(hades.ev.lost)]</value>
 	</variable>
 	<variable name="WndHadesPathPictureVar">
 		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">$VAR[WndHadesOvDVOutVar]</value>
 		<value>$VAR[WndHadesOvDecodingVar]</value>
+	</variable>
+	<variable name="WndHadesPcmFormatVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.format),binaural)">$LOCALIZE[67450]</value>
+		<value>PCM</value>
+	</variable>
+	<variable name="WndHadesPictureAreaVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.video.area))">$INFO[Window(Home).Property(hades.video.area)]</value>
+		<value>not known yet</value>
 	</variable>
 	<variable name="WndHadesSoundCardVar">
 		<value condition="!String.IsEmpty(VideoPlayer.AudioCodec)">$MAP[WndHadesAltAudioMap, VideoPlayer.AudioCodec]</value>
@@ -463,25 +501,23 @@
 		<value>none</value>
 	</variable>
 	<variable name="WndHadesSoundLayoutVar">
+		<value condition="String.IsEmpty(VideoPlayer.AudioCodec) + String.IsEmpty(MusicPlayer.Codec)" />
 		<value condition="!String.IsEmpty(Player.Process(audiochannels))">$INFO[VideoPlayer.AudioChannels,,: ]$INFO[Player.Process(audiochannels)]</value>
 		<value>$INFO[VideoPlayer.AudioChannels]</value>
 	</variable>
 	<variable name="WndHadesSoundOutVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),bitstream)">$VAR[WndHadesAudioBitstreamVar]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.path))">$VAR[WndHadesOvAudioOutVar]</value>
-		<value>not known</value>
+		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesSoundWhyVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),syncdisplay)">$LOCALIZE[13510]: $LOCALIZE[305]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),passthroughoff)">Passthrough is turned off in the audio settings</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),codecoff)">Passthrough of this format is turned off in the audio settings</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),notdeclared)">$LOCALIZE[67553]</value>
 	</variable>
 	<variable name="WndHadesSourceFormatVar">
-		<value condition="String.IsEqual(VideoPlayer.HdrType,hdr10) + String.IsEqual(Window(Home).Property(hades.video.hdr10plus),yes)">HDR10+</value>
-		<value condition="!String.IsEmpty(VideoPlayer.HdrType)">$MAP[WndHadesHdrMap, VideoPlayer.HdrType]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.src.hdrtype),hlg)">HLG</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.src.hdrtype),hdr10plus)">HDR10+</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.src.hdrtype),hdr10)">HDR10</value>
+		<value>$MAP[WndHadesHdrMap, VideoPlayer.HdrType]</value>
 		<value>SDR</value>
 	</variable>
 	<variable name="WndHadesSrcCllVar">
@@ -491,52 +527,51 @@
 	<variable name="WndHadesStripGpuVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gpu))">$INFO[Window(Home).Property(hades.sys.gpu),,%]$INFO[Window(Home).Property(hades.sys.gputemp),$COMMA ,]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gputemp))">$INFO[Window(Home).Property(hades.sys.gputemp)]</value>
-		<value>not known</value>
-	</variable>
-	<variable name="WndHadesSubtitleCodecVar">
-		<value condition="Window.IsActive(fullscreenvideo)">$MAP[WndHadesCodecMap, VideoPlayer.SubtitleCodec]</value>
+		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesSumHeadVar">
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv)">Dolby Vision, as your TV expects it</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv)">Dolby Vision output</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv_hdr10)">HDR10, not Dolby Vision</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv_sdr)">SDR, not Dolby Vision</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10plus)">HDR10+, as the film was made</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10plus)">HDR10+, original format</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10plus_hdr10)">$LOCALIZE[66634]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10)">HDR10, as the film was made</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10)">HDR10, original format</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10_adapted)">HDR10, adapted to your TV</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),sdr_as_hdr10)">SDR, sent as HDR10</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hlg)">HLG, as the film was made</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),sdr)">SDR, as the film was made</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr_lost)">SDR: the TV is not told this video is HDR</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),sdr_as_dv)">$LOCALIZE[67775]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hlg)">HLG, original format</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),sdr)">SDR, original format</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr_lost)">SDR: the TV receives no HDR signal</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr_as_sdr)">SDR, as chosen in the display settings</value>
 		<value>Player information</value>
 	</variable>
 	<variable name="WndHadesSumSubVar">
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),ok)">Everything is working as intended.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),ok)">No playback alerts.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),dv_not_native)">Not sent as Dolby Vision: $VAR[WndHadesDVReasonVar].</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_to_sdr)">Dolby Vision is mapped to SDR for this display.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_not_sent)">The TV is not told this video is HDR: $VAR[WndHadesHdrWhyVar].</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_not_sent)">Not sent as HDR: $VAR[WndHadesHdrWhyVar].</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_failed)">$INFO[Window(Home).Property(hades.sum.arg)] frames could not be shown in the last 10 seconds.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_dropped)">$INFO[Window(Home).Property(hades.sum.arg)] frames were dropped by the player in the last 30 seconds of steady playback.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_skipped)">$INFO[Window(Home).Property(hades.sum.arg)] frames came too late for the display in the last 30 seconds of steady playback.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_gpu)">Frames come too late for the display: the graphics are busy, in use at $INFO[Window(Home).Property(hades.sum.arg)] %.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_gpu)">Frames reach the display too late: the graphics card is busy, at $INFO[Window(Home).Property(hades.sum.arg)] %.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_buffering)">Frames were lost while the video was buffering: the network or the source cannot keep up.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),source_slow)">$LOCALIZE[66140].</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),step_down)">Your graphics card cannot draw every frame at full precision: the drawing is simplified (see System).</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),step_down)">Your graphics card cannot draw every frame at full precision, so the processing is simplified (see System).</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),fel_resync)">This frame shows the base picture without the extra detail from FEL.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),fel_gone)">$LOCALIZE[67563]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),rate_mismatch)">Motion may be uneven: the display refresh rate does not match the video.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),audio_decoded)">Sound is decoded to PCM: $VAR[WndHadesAudioWhyVar].</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),unknown_output)">What the TV receives could not be read from the graphics driver.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),unknown_output)">Video output unconfirmed.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),slow)">Back to 2D: the processor did not decode both views of this 3D video in time.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),dvipt)">Dolby Vision 3D (profile 20): one view is shown in 2D, rebuilt with its metadata.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),draw)">$LOCALIZE[66952]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),copy)">$LOCALIZE[66953]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),paced)">$LOCALIZE[66954]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_as_sdr)">This HDR video is sent as SDR, as "Play HDR videos as SDR" asks.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_dv) + String.IsEqual(Window(Home).Property(hades.sum.arg),hdr10plus)">Not sent as Dolby Vision: this display takes HDR10+ and gets the video's own HDR10+.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_as_sdr)">This HDR video is sent as SDR because of "Play HDR videos as SDR".</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_dv) + String.IsEqual(Window(Home).Property(hades.sum.arg),hdr10plus)">Not sent as Dolby Vision: this display supports HDR10+ and receives the video's own HDR10+.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_dv) + String.IsEqual(Window(Home).Property(hades.sum.arg),choice)">Not sent as Dolby Vision: another output was chosen for this video.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_dv) + String.IsEqual(Window(Home).Property(hades.sum.arg),nodv)">Not sent as Dolby Vision: $VAR[WndHadesDVReasonVar].</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_as_dv)">Sent as Dolby Vision, as "Play HDR10+ videos as Dolby Vision" (Always) asks, although this display takes HDR10+.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_as_dv)">Sent as Dolby Vision because "Play HDR10+ videos as Dolby Vision" is set to Always, although this display supports HDR10+.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_sent) + String.IsEqual(Window(Home).Property(hades.sum.arg),display)">$LOCALIZE[66635]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_sent) + String.IsEqual(Window(Home).Property(hades.sum.arg),driver)">$LOCALIZE[66636]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_sent) + String.IsEqual(Window(Home).Property(hades.sum.arg),displayport)">$LOCALIZE[66637]</value>
@@ -544,31 +579,33 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_sent) + String.IsEqual(Window(Home).Property(hades.sum.arg),version)">$LOCALIZE[66639]</value>
 	</variable>
 	<variable name="WndHadesSumTodoVar">
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),tv)">Check this TV input: its game mode and its Dolby Vision setting. As SDR: OK on "Output of this video".</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),tv)">Check the game mode and the Dolby Vision setting of this TV input. To watch in SDR, press OK on "Output of this video".</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),mode)">Set the display mode to 3840x2160 at 24 to 60 Hz in the display settings.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),choice)">Choose the output for this video again with the button below, or in the player settings.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),rate)">Turn on Adjust display refresh rate in the player settings.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr)">Check the HDR setting of this TV input and the display settings of Hades.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdrgmp)">Turn on "HDR over HDMI on this Intel graphics" in System &gt; HDR (Expert level); it takes effect from the next start.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdrgmp)">Turn on "HDR over HDMI on Intel graphics" in System &gt; HDR (Expert level); it takes effect after a restart.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),llpeak)">$LOCALIZE[67788]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),sync)">Turn off Sync playback to display to send the sound untouched.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),passthrough)">Turn on Allow passthrough in the audio settings to send the sound untouched.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),codec)">Turn on passthrough for this format in the audio settings to send the sound untouched.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),converteron)">Set Dolby Vision through a display converter back to Automatic in the display settings.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),convertertry)">To try it, set Dolby Vision through a display converter to On in the display settings, and back to Automatic if the picture goes.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),port)">Connect the TV to an HDMI output that the graphics card drives itself, without a DisplayPort or USB-C adapter.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),anyway)">$LOCALIZE[67554]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),converteron)">Set "Dolby Vision through a display converter" back to Automatic in the display settings.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),convertertry)">To try it, set "Dolby Vision through a display converter" to On in the display settings, and back to Automatic if the picture disappears.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),port)">Connect the TV to an HDMI output driven directly by the graphics card, without a DisplayPort or USB-C adapter.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),lowerbitrate)">$LOCALIZE[66141].</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),system)">See the System page.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdrassdr)">To send it as HDR, set "Play HDR videos as SDR" to Never (Settings &gt; System &gt; HDR, Advanced level).</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),ratemode)">Adjust display refresh rate is on, but the display has no mode at the rate of this video (or the whitelist of the display settings leaves it out).</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),ratemode)">"Adjust display refresh rate" is on, but the display has no mode at the frame rate of this video, or the whitelist in the display settings leaves it out.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),dvthisvideo)">To send it as Dolby Vision, choose Dolby Vision with the button below, or in "HDR output (this video)" in the player settings.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr10plusmode)">Its own HDR10+ is more faithful here: choose "Where the display has no HDR10+" in "Play HDR10+ videos as Dolby Vision".</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr10plusmode)">Its own HDR10+ is more faithful here: choose "If the display lacks HDR10+" in "Play HDR10+ videos as Dolby Vision".</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr10plusdv)">$LOCALIZE[66640]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr10plusdp)">$LOCALIZE[66641]</value>
 	</variable>
 	<variable name="WndHadesSysCableVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.link))">$VAR[WndHadesSysLinkVar]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.connector))">$INFO[Window(Home).Property(hades.out.connector)]</value>
-		<value>not known</value>
+		<value>unknown</value>
 	</variable>
 	<variable name="WndHadesSysFormatVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.pixelformat),rgb)">RGB</value>
@@ -576,7 +613,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.pixelformat),422)">YCbCr 4:2:2</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.pixelformat),420)">YCbCr 4:2:0</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.linkformat))">$INFO[Window(Home).Property(hades.out.linkformat)]</value>
-		<value>not said by the driver</value>
+		<value>not reported</value>
 	</variable>
 	<variable name="WndHadesSysGpuTimeVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.gpufilm))">$INFO[Window(Home).Property(hades.dv.gpufilm),, ms]$INFO[Window(Home).Property(hades.dv.gpu),$COMMA , ms with this panel]</value>
@@ -588,22 +625,22 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.link),tmdsscrambled)">TMDS, scrambled$INFO[Window(Home).Property(hades.out.tmdsmhz),$COMMA , MHz]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.link),tmds)">TMDS$INFO[Window(Home).Property(hades.out.tmdsmhz),$COMMA , MHz]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.link),dp)">DisplayPort</value>
-		<value>not said by the driver</value>
+		<value>not reported</value>
 	</variable>
 	<variable name="WndHadesSysVrrVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),follows)">On: the refresh follows the video</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),repeats)">$INFO[Window(Home).Property(hades.out.vrrtext)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),checking)">Checking</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),samerate)">On, at the mode's own rate</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),fixed)">Not on: the mode follows the video</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),nomode)">Not on: no mode at the video's rate</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),fixed)">Off: the mode follows the video</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),nomode)">Off: no mode at the video's rate</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),dv)">Off: Dolby Vision changes the mode</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),on)">On</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),setting)">Off, as set in System &gt; Display</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),held)">Held off for HDR10+</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),held)">Off during HDR10+</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),offered)">Offered by the TV, not used</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),none)">Not offered by the TV</value>
-		<value>not said by the driver</value>
+		<value>not reported</value>
 	</variable>
 	<variable name="WndHadesSysWorkVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.headroomfilm))">$INFO[Window(Home).Property(hades.dv.headroomfilm),, ms spare]</value>
@@ -612,7 +649,10 @@
 	</variable>
 	<variable name="WndHadesTermVar">
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),help)">$LOCALIZE[66143]</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),area) + String.IsEqual(Window(Home).Property(hades.video.areafrom),measured)">$LOCALIZE[66150] $INFO[Window(Home).Property(hades.video.area),,: ]measured by Hades from the picture</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),area) + String.IsEqual(Window(Home).Property(hades.video.areafrom),film)">$LOCALIZE[66150] $LOCALIZE[66761]$INFO[Window(Home).Property(hades.video.area),: ]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),area)">$LOCALIZE[66150]</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),second)">$LOCALIZE[67546]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),mastering)">$LOCALIZE[66151]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),light)">$LOCALIZE[66152]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),layers)">$LOCALIZE[66153]</value>
@@ -645,13 +685,15 @@
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),offers)">$LOCALIZE[67431]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),tracks)">$LOCALIZE[67432]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),speakers)">$LOCALIZE[67433]</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),receiver)">$LOCALIZE[67532]</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),television)">$LOCALIZE[67789]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),work)">$LOCALIZE[67434]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),lost)">$LOCALIZE[67435]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),versions)">$LOCALIZE[67436]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),connection)">$LOCALIZE[67437]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),live)">$LOCALIZE[67438]</value>
-		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),sync)">Whether the picture leaves this device together with its sound. What a TV or a receiver delays either of them is not in it: "Audio offset", in the audio settings of the video, makes up for that.</value>
-		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),eyes)">What each eye gets on the screen of a 3D video and, in brackets, what it has in the video. Side by side and top and bottom share the screen between both eyes; frame packing gives each one a whole picture.</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),sync)">Shows whether the picture and the sound leave this device together. Delays added by the TV or the receiver are not included: correct them with "Audio offset", in the audio settings of the video.</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),eyes)">The resolution each eye receives on the screen and, in brackets, the one it has in the video. Side by side and top and bottom split the screen between both eyes; frame packing gives each eye a whole picture.</value>
 	</variable>
 	<variable name="WndHadesTvAudioVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.tv.audio),none)">Not declared</value>
@@ -662,7 +704,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.tv.dv),std)">Standard$INFO[Window(Home).Property(hades.tv.dvversion), (v,)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.tv.dv),ll)">Low-Latency only$INFO[Window(Home).Property(hades.tv.dvversion), (v,)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.tv.dv),old)">HDMI 1.4b signalling$INFO[Window(Home).Property(hades.tv.dvversion), (v,)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.tv.dv),unread)">A block that Hades cannot use$INFO[Window(Home).Property(hades.tv.dvversion), (v,)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.tv.dv),unread)">Data that Hades cannot use$INFO[Window(Home).Property(hades.tv.dvversion), (v,)]</value>
 		<value>Not declared</value>
 	</variable>
 	<variable name="WndHadesTvFeaturesVar">
@@ -693,10 +735,6 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.tv.vrrmax))">$INFO[Window(Home).Property(hades.tv.vrrmin)] to $INFO[Window(Home).Property(hades.tv.vrrmax),, Hz]</value>
 		<value>from $INFO[Window(Home).Property(hades.tv.vrrmin),, Hz]</value>
 	</variable>
-	<variable name="WndHadesVideoCodecVar">
-		<value condition="Window.IsActive(fullscreenvideo)">$MAP[WndHadesCodecMap, VideoPlayer.VideoCodec]</value>
-		<value>$MAP[WndHadesCodecMap, ListItem.VideoCodec]</value>
-	</variable>
 	<variable name="WndHadesVideoColorVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.video.colorkind),iptpqc2)">IPT-PQ-c2 (Dolby Vision)</value>
 		<value>$INFO[Window(Home).Property(hades.video.color)]</value>
@@ -709,15 +747,11 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.mode))">$INFO[Window(Home).Property(hades.out.mode)]</value>
 		<value>$INFO[System.ScreenResolution]</value>
 	</variable>
-	<variable name="WndHadesVideoResolutionTypeVar">
-		<value condition="Window.IsActive(fullscreenvideo)">$MAP[WndHadesResolutionMap, VideoPlayer.VideoResolution]</value>
-		<value>$MAP[WndHadesResolutionMap, ListItem.VideoResolution]</value>
-	</variable>
 	<variable name="WndHadesVideoSizeVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.video.size))">$INFO[Window(Home).Property(hades.video.size)]$INFO[Player.Process(videoscantype)]$INFO[Player.Process(videofps),$COMMA , fps]$INFO[VideoPlayer.VideoResolution, (]$VAR[WndHadesVideoResolutionTypeVar, ,)]</value>
-		<value>$INFO[VideoPlayer.VideoResolution] $VAR[WndHadesVideoResolutionTypeVar]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.video.size))">$INFO[Window(Home).Property(hades.video.size)]$INFO[Player.Process(videoscantype)]$INFO[Player.Process(videofps),$COMMA , fps]$INFO[VideoPlayer.VideoResolution, (]$VAR[WndHadesFilmResolutionVar, ,)]</value>
+		<value>$INFO[VideoPlayer.VideoResolution] $VAR[WndHadesFilmResolutionVar]</value>
 	</variable>
-	<map name="WndHadesAltAudioMap" ref="HadesCodecMap">
+	<map name="WndHadesAltAudioMap" ref="WndHadesCodecMap">
 		<entry key="dtshd_ma_x">DTS-HD MA / DTS:X</entry>
 		<entry key="dtshd_ma_x_imax">DTS-HD MA / DTS:X IMAX</entry>
 		<entry key="eac3_ddp_atmos">Dolby Digital+ / Atmos</entry>
@@ -1126,6 +1160,9 @@
 	<include name="WndHadesPanelEvent">
 		<param name="time" />
 		<param name="text" />
+		<param name="why" />
+		<param name="whyvisible">false</param>
+		<param name="shape">false</param>
 		<param name="visible">true</param>
 		<param name="explained">false</param>
 		<param name="id">0</param>
@@ -1165,6 +1202,8 @@
 						<param name="down" value="$PARAM[down]" />
 						<param name="before" value="$PARAM[before]" />
 						<param name="after" value="$PARAM[after]" />
+						<param name="event" value="true" />
+						<param name="shape" value="$PARAM[shape]" />
 						<param name="name" value="$PARAM[time]" />
 						<param name="height" value="36" />
 					</include>
@@ -1173,10 +1212,31 @@
 					<left>106</left>
 					<top>1</top>
 					<width>454</width>
-					<height min="1" max="78">auto</height>
+					<height min="1" max="110">auto</height>
 					<font>HadesPanel</font>
 					<textcolor>FFF7F6F2</textcolor>
 					<label>$PARAM[text]</label>
+					<visible>![$PARAM[shape]]</visible>
+				</control>
+				<control type="textbox">
+					<left>106</left>
+					<top>1</top>
+					<width>454</width>
+					<height min="1" max="110">auto</height>
+					<font>HadesPanel</font>
+					<textcolor>FF7FA6EE</textcolor>
+					<label>$PARAM[text]</label>
+					<visible>$PARAM[shape]</visible>
+				</control>
+				<control type="textbox">
+					<left>106</left>
+					<top>1</top>
+					<width>454</width>
+					<height min="1" max="207">auto</height>
+					<font>HadesPanel</font>
+					<textcolor>FFA3A8B2</textcolor>
+					<label>$PARAM[why]</label>
+					<visible>$PARAM[whyvisible]</visible>
 				</control>
 				<control type="image">
 					<left>0</left>
@@ -1296,6 +1356,7 @@
 		<param name="namewidth">250</param>
 		<param name="valuewidth">280</param>
 		<param name="height">36</param>
+		<param name="line">36</param>
 		<param name="scroll">true</param>
 		<param name="barred">false</param>
 		<param name="bar" />
@@ -1315,18 +1376,19 @@
 					<left>0</left>
 					<top>0</top>
 					<width>$PARAM[namewidth]</width>
-					<height>$PARAM[height]</height>
+					<height>$PARAM[line]</height>
 					<aligny>center</aligny>
 					<font>HadesPanel</font>
 					<textcolor>FFA3A8B2</textcolor>
 					<label>$PARAM[name]</label>
 					<scroll>true</scroll>
+					<reaches>true</reaches>
 				</control>
 				<control type="label">
 					<left>$PARAM[namewidth]</left>
 					<top>0</top>
 					<width>$PARAM[valuewidth]</width>
-					<height>$PARAM[height]</height>
+					<height>$PARAM[line]</height>
 					<align>right</align>
 					<aligny>center</aligny>
 					<font>$PARAM[font]</font>
@@ -1353,7 +1415,7 @@
 					<param name="before" value="$PARAM[before]" />
 					<param name="after" value="$PARAM[after]" />
 					<param name="name" value="$PARAM[name]" />
-					<param name="height" value="$PARAM[height]" />
+					<param name="height" value="$PARAM[line]" />
 				</include>
 			</control>
 		</definition>
@@ -1364,7 +1426,7 @@
 		<definition>
 			<control type="progress">
 				<left>0</left>
-				<bottom>0</bottom>
+				<bottom>2</bottom>
 				<width>$PARAM[width]</width>
 				<height>6</height>
 				<info>$PARAM[bar]</info>
@@ -1406,6 +1468,7 @@
 					<textcolor>FFA3A8B2</textcolor>
 					<label>$PARAM[name]</label>
 					<scroll>true</scroll>
+					<reaches>true</reaches>
 				</control>
 				<control type="label">
 					<left>$PARAM[namewidth]</left>
@@ -1496,6 +1559,7 @@
 						<textcolor>FFA3A8B2</textcolor>
 						<label>$PARAM[name]</label>
 						<scroll>true</scroll>
+						<reaches>true</reaches>
 					</control>
 					<include content="HadesPanelTerm" condition="$PARAM[explained]">
 						<param name="id" value="$PARAM[id]" />
@@ -1582,6 +1646,7 @@
 						<textcolor>FFA3A8B2</textcolor>
 						<label>$PARAM[name]</label>
 						<scroll>true</scroll>
+						<reaches>true</reaches>
 					</control>
 					<include content="HadesPanelTerm" condition="$PARAM[explained]">
 						<param name="id" value="$PARAM[id]" />
@@ -1643,6 +1708,8 @@
 		<param name="explained">true</param>
 		<param name="id">0</param>
 		<param name="term" />
+		<param name="event">false</param>
+		<param name="shape">false</param>
 		<param name="up">0</param>
 		<param name="down">0</param>
 		<param name="before">0</param>
@@ -1668,11 +1735,20 @@
 				<texturefocus border="14" colordiffuse="FFF7F6F2">special://xbmc/system/hades/shapes/r14.png</texturefocus>
 				<texturenofocus />
 				<onfocus>SetProperty(HadesPanelTerm,$PARAM[term],Home)</onfocus>
+				<include content="HadesPanelTermShape" condition="$PARAM[event]">
+					<param name="shape" value="$PARAM[shape]" />
+				</include>
 				<onup>$PARAM[up]</onup>
 				<ondown>$PARAM[down]</ondown>
 				<onleft>$PARAM[before]</onleft>
 				<onright>$PARAM[after]</onright>
 			</control>
+		</definition>
+	</include>
+	<include name="WndHadesPanelTermShape">
+		<param name="shape">false</param>
+		<definition>
+			<onfocus condition="$PARAM[shape]">SetProperty(HadesPanelTerm,area,Home)</onfocus>
 		</definition>
 	</include>
 	<include name="WndHadesSpeaker">

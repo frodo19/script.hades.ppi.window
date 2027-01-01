@@ -29,11 +29,6 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.format),mlp)">MLP</value>
 		<value>$INFO[Window(Home).Property(hades.audio.format)]</value>
 	</variable>
-	<variable name="WndHadesAudioCodecVar">
-		<value condition="Window.IsActive(fullscreenvideo)">$MAP[WndHadesAltAudioMap, VideoPlayer.AudioCodec]</value>
-		<value condition="Window.IsActive(visualisation)">$MAP[WndHadesAltAudioMap, MusicPlayer.Codec]</value>
-		<value>$MAP[WndHadesAltAudioMap, ListItem.AudioCodec]</value>
-	</variable>
 	<variable name="WndHadesAudioDeclByVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.declsrc),repeater) + !String.IsEmpty(Window(Home).Property(hades.audio.declby))"> (az eszköz e PC és ez között: $INFO[Window(Home).Property(hades.audio.declby)])</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.declsrc),repeater)"> (az eszköz e PC és a kijelző között)</value>
@@ -47,10 +42,15 @@
 	</variable>
 	<variable name="WndHadesAudioDeclRoomVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.declroom))">; hangszórói: $INFO[Window(Home).Property(hades.audio.declroom)]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.declnoroom))">; nem közli, milyen hangszórói vannak</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.declnoroom))">; nem közli a hangszóróit</value>
+	</variable>
+	<variable name="WndHadesAudioDeclTitleVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.declpositions))">Jelezve</value>
+		<value>Hangszórók</value>
 	</variable>
 	<variable name="WndHadesAudioDeclVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.decl))">legfeljebb ezt fogadja: $INFO[Window(Home).Property(hades.audio.decl)]$VAR[WndHadesAudioDeclByVar]$VAR[WndHadesAudioDeclRoomVar]$VAR[WndHadesAudioObjectsSaidVar]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.declpositions))">$INFO[Window(Home).Property(hades.audio.declpositions)]$VAR[WndHadesAudioDeclByVar]$VAR[WndHadesAudioDeclRoomVar]$VAR[WndHadesAudioObjectsSaidVar]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.decl))">Jelezve $INFO[Window(Home).Property(hades.audio.decl)]$VAR[WndHadesAudioDeclByVar]$VAR[WndHadesAudioDeclRoomVar]$VAR[WndHadesAudioObjectsSaidVar]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.declwhy),none)">nincs: az EDID nem jelez hangszórókat$VAR[WndHadesAudioObjectsSaidVar]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.declwhy),other)">nincs beolvasva: a hang másik kimenetre megy$VAR[WndHadesAudioObjectsSaidVar]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.declwhy),otherdisplay)">nincs beolvasva: a hang másik kijelzőre megy$VAR[WndHadesAudioObjectsSaidVar]</value>
@@ -59,36 +59,39 @@
 	<variable name="WndHadesAudioObjectsSaidVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.objects),yes)">; a vevő ott rendereli az objektumokat, a magasságokat is</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.objects),noheights)">; a vevő rendereli az objektumokat; magasságokat nem jelez</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.audio.objects),notdeclared)">; a vevő nem jelzi az objektumokat: csak az alapréteg</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.objects),notdeclared)">; az erősítő nem jelzi az objektumtámogatást: csak alapréteg</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.objects),notknown)">; objektumok: ha a vevő dekódolja őket</value>
 	</variable>
 	<variable name="WndHadesAudioObjectsVar">
 		<value>$INFO[Player.Process(audiobedlayout),alapréteg , + ]$INFO[Player.Process(audio.object.count),, objektum]</value>
 	</variable>
 	<variable name="WndHadesAudioOutVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.format),binaural)">$LOCALIZE[67450]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),none)">nincs hangkimenet</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),syncdisplay)">PCM, dekódolva ($LOCALIZE[13510]: $LOCALIZE[305])</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),passthroughoff)">PCM, dekódolva (A hangtovábbítás ki van kapcsolva a hangbeállításokban)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),codecoff)">PCM, dekódolva (Ennek a formátumnak a továbbítása ki van kapcsolva a hangbeállításokban)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.why),notdeclared)">PCM, dekódolva ($LOCALIZE[67553])</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm)">PCM, dekódolva</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),bitstream)">$VAR[WndHadesAudioBitstreamVar]$VAR[WndHadesAudioBitstreamHowVar, (,)]</value>
-		<value>nem ismert</value>
+		<value>ismeretlen</value>
 	</variable>
 	<variable name="WndHadesAudioSentVar">
 		<value>$INFO[Window(Home).Property(hades.audio.sent)]$INFO[Window(Home).Property(hades.audio.fold),; ,]$INFO[Window(Home).Property(hades.audio.folddrop),; , kihagyva]</value>
 	</variable>
 	<variable name="WndHadesAudioSignalVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),bitstream)">IEC 61937, $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.audio.bits),float)">PCM, $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz], lebegőpontos</value>
-		<value>PCM, $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz]$INFO[Window(Home).Property(hades.audio.bits),$COMMA , bits]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.bits),float)">$VAR[WndHadesPcmFormatVar], $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz], lebegőpontos</value>
+		<value>$VAR[WndHadesPcmFormatVar], $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz]$INFO[Window(Home).Property(hades.audio.bits),$COMMA , bits]</value>
 	</variable>
 	<variable name="WndHadesAudioWhyVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),syncdisplay)">A lejátszás szinkronizálása a kijelzőhöz be van kapcsolva</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),passthroughoff)">A hangtovábbítás ki van kapcsolva a hangbeállításokban</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),codecoff)">Ennek a formátumnak a továbbítása ki van kapcsolva a hangbeállításokban</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),notdeclared)">$LOCALIZE[67553]</value>
 	</variable>
 	<variable name="WndHadesAvVar">
-		<value condition="String.IsEqual(Window(Home).Property(hades.av.state),together)">együtt$INFO[Window(Home).Property(hades.av.offset), (, ms)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.av.state),together)">szinkronban$INFO[Window(Home).Property(hades.av.offset), (, ms)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.av.state),late)">a kép késik$INFO[Window(Home).Property(hades.av.offset), (, ms)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.av.state),early)">a kép siet$INFO[Window(Home).Property(hades.av.offset), (, ms)]</value>
 	</variable>
@@ -108,7 +111,7 @@
 	</variable>
 	<variable name="WndHadesConnTakesVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.conn.takes))">$INFO[Window(Home).Property(hades.conn.takes)]</value>
-		<value>nem ismert</value>
+		<value>ismeretlen</value>
 	</variable>
 	<variable name="WndHadesDVAheadVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.ahead),yes)">$LOCALIZE[107]</value>
@@ -118,7 +121,7 @@
 		<value condition="[String.IsEqual(Window(Home).Property(hades.dv.state),native) | String.IsEqual(Window(Home).Property(hades.dv.state),hdr10) | String.IsEqual(Window(Home).Property(hades.dv.state),sdr)] + !String.IsEmpty(Window(Home).Property(hades.dv.layers))">$VAR[WndHadesDVLayersShortVar]</value>
 	</variable>
 	<variable name="WndHadesDVCardProfileVar">
-		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision) + !String.IsEmpty(VideoPlayer.HdrDetail)">Profil $INFO[VideoPlayer.HdrDetail,P]</value>
+		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision) + !String.IsEmpty(VideoPlayer.HdrDetail)">Profil $INFO[VideoPlayer.HdrDetail]</value>
 		<value>$VAR[WndHadesSourceFormatVar]</value>
 	</variable>
 	<variable name="WndHadesDVCardVar">
@@ -128,23 +131,27 @@
 	<variable name="WndHadesDVCmSentVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),2)">v2.9 (2-es display managementű kijelző)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),3)">v2.9 (3-as display managementű kijelző)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v29)">v2.9 (a v4.0 része nem hordozható)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v40added)">v2.9 + v4.0 hozzáadva (beállítva)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v29)">v2.9 (a v4.0 része nem vihető át)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v40added)">v2.9 + v4.0 hozzáadva (a te beállításod)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v40auto)">v2.9 + v4.0 hozzáadva (automatikus: a kijelzőnél fényesebbre masterelve)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v40auto2)">v2.9 + v4.0 hozzáadva (automatikus 2: nincs trim a videóban)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v29set)">v2.9 (beállítva)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.cmsent),v29set)">v2.9 (a te beállításod)</value>
 	</variable>
 	<variable name="WndHadesDVDisplayVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),standard)">Dolby Vision Standard (TV-led)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),legacy)">DV Standard, HDMI 1.4b jelzés</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),invalid)">Dolby Vision, az adatok érvénytelenek</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),lowlatency)">DV a Standard mód nélkül</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),part)">ismeretlen: az EDID csak részben olvasható</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),lowlatency)">DV, Standard mód nélkül</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),part)">ismeretlen: EDID részben olvasva</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.display),none)">nincs Dolby Vision</value>
 	</variable>
 	<variable name="WndHadesDVL2Var">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.l2),0)">nincs</value>
 		<value>$INFO[Window(Home).Property(hades.dv.l2)]$INFO[Window(Home).Property(hades.dv.l2targets),: , nits]</value>
+	</variable>
+	<variable name="WndHadesDVL5MadeVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.l5origin),measured)">$LOCALIZE[67791]</value>
+		<value>L5 a Hadesből</value>
 	</variable>
 	<variable name="WndHadesDVL6Var">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.l6),none)">nincs megadva</value>
@@ -166,10 +173,12 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.layers),BL)">BL</value>
 	</variable>
 	<variable name="WndHadesDVLinkFullVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency) + String.IsEqual(Window(Home).Property(hades.dv.signal),rgb)">RGB, 8 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency)">YCbCr 4:2:2, 12 bits</value>
 		<value>RGB 8 bit, dithering nélkül (DV 4:2:2 12 bit)</value>
 	</variable>
 	<variable name="WndHadesDVLinkVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency) + String.IsEqual(Window(Home).Property(hades.dv.signal),rgb)">RGB, 8 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency)">YCbCr 4:2:2, 12 bits</value>
 		<value>RGB 8 bit, DV 12 bit 4:2:2</value>
 	</variable>
@@ -186,24 +195,24 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),choice)">ehhez a videóhoz másik kimenet lett kiválasztva</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),dualhdr)">a saját HDR10+-a lett választva a Dolby Vision helyett</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),stereo)">A Dolby Vision 3D-ben nem megy ki: minden nézet újraépül</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),failed)">sikertelen; a következő videónál újra próbálja</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),edid)">az EDID nem olvasható; a következő videónál újra próbálja</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),failed)">nem sikerült; egy későbbi videónál újra megpróbálja</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),edid)">az EDID nem olvasható; a következő videónál újra megpróbálja</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),display)">ez a kijelzőbemenet nem tudja a Dolby Vision Standardot</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),unread)">A Hades által nem használható blokk</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),unread)">Adat, amelyet a Hades nem tud használni</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),nodv)">ez a kijelzőbemenet nem kínál Dolby Visiont</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),edidpart)">a kijelző EDID-jét csak részben olvasták ki</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),edidpart)">a TV EDID-jét csak részben sikerült beolvasni</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lloff)">csak DV Low-Latency, a beállításokban kikapcsolva</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),signalconverter)">a DV Low-Latency és a HDMI 1.4b nem megy át kijelzőátalakítón</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),signalconverter)">$LOCALIZE[66291]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lldriver)">a kimeneti illesztő nem tud DV Low-Latencyt küldeni</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),lltarget)">csak DV Low-Latency, a csúcsfényereje vagy a színei nem használhatók</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),hdmi14bdriver)">az illesztő nem tudja elküldeni a HDMI 1.4b jelzést</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),legacy)">régebbi DV jelzés (HDMI 1.4b), nincs elküldve</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),invalid)">a kijelző Dolby Vision adatai érvénytelenek</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),invalid)">a TV Dolby Vision adatai érvénytelenek</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),output)">a videokimenet nem támogatja</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),range)">a kijelző nem tudja kiválasztani az RGB tartományt (NVIDIA)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),mode)">a kimeneti mód nem 3840x2160, 24–60 Hz</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),refresh)">a képfrissítési frekvencia 24–60 Hz-en kívülre van rögzítve</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),rate)">a kijelző csak 2160p-n, legfeljebb 30 Hz-en fogadja</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),rate)">a kijelző 2160p-ben csak 30 Hz-ig támogatja</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),view)">a nézetbeállítások (nagyítás, nyújtás vagy eltolás)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),split)">a menük olyan 3D módban vannak, amely megosztja a képernyőt a szemek között</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),sdrbase)">az SDR alapréteget nem sikerült összeállítani</value>
@@ -214,7 +223,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),converteroff)">a kijelzőátalakító ki van kapcsolva a beállításokban</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),converterunlisted)">erről a kijelzőátalakítóról nem ismert, hogy működik</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),sink)">a kijelző DVI-ként van vezérelve (nincsenek HDMI InfoFrame-ek)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),frl)">a HDMI kapcsolat FRL módban fut; TMDS kell hozzá</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),frl)">a HDMI-kapcsolat FRL módban fut; TMDS kell hozzá</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),link)">a kapcsolat ezt a módot 8 bites RGB-ben nem tudja hordozni</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),driveredid)">a grafikus illesztő elutasítja a kijelző DV blokkját</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.reason),refused)">az illesztő elutasította (lásd a kernelnaplót)</value>
@@ -239,20 +248,33 @@
 	<variable name="WndHadesEyeVar">
 		<value>$INFO[Window(Home).Property(hades.out.eye)]$INFO[Window(Home).Property(hades.video.eye), (, a videóban)]</value>
 	</variable>
+	<variable name="WndHadesFilmCodecVar">
+		<value>$MAP[WndHadesCodecMap, VideoPlayer.VideoCodec]</value>
+	</variable>
+	<variable name="WndHadesFilmResolutionVar">
+		<value>$MAP[WndHadesResolutionMap, VideoPlayer.VideoResolution]</value>
+	</variable>
+	<variable name="WndHadesFilmSoundCodecVar">
+		<value condition="Player.HasVideo">$MAP[WndHadesAltAudioMap, VideoPlayer.AudioCodec]</value>
+		<value>$MAP[WndHadesAltAudioMap, MusicPlayer.Codec]</value>
+	</variable>
+	<variable name="WndHadesFilmSubtitleCodecVar">
+		<value>$MAP[WndHadesCodecMap, VideoPlayer.SubtitleCodec]</value>
+	</variable>
 	<variable name="WndHadesHdrWhyVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),noprop)">a csatlakozónak nincs HDR tulajdonsága</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),noedid)">a kijelző azonosítóját nem sikerült kiolvasni</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),nostatic)">a kijelző nem jelez HDR-t</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),noeotf)">a kijelző ezt a fajta HDR-t nem jelzi</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),noblob) | String.IsEqual(Window(Home).Property(hades.sum.arg),notqueued)">a grafikus illesztő nem fogadta el a HDR metaadatot</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),noblob) | String.IsEqual(Window(Home).Property(hades.sum.arg),notqueued)">a grafikus illesztőprogram nem fogadta el a HDR metaadatokat</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.arg),setting)">a HDR ki van kapcsolva a kijelzőbeállításokban</value>
 	</variable>
 	<variable name="WndHadesInfoDVMenusVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),dv)">Igen: nincs képmódváltás</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdrhdr)">Igen: SDR-ből HDR (nem a leghűbb)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdrdv)">Igen: az SDR videó is Dolby Visionben</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),own)">A videó formátumára hagyva</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdr)">Nincs használatban (a kodi.log megmondja, miért)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),own)">Igen, de ennél a videónál nem</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.dv.menus),sdr)">Nincs használatban (lásd kodi.log)</value>
 	</variable>
 	<variable name="WndHadesInfoDVStepVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.step)) + !String.IsEmpty(Window(Home).Property(hades.dv.guistep))">szint $INFO[Window(Home).Property(hades.dv.step)], $INFO[Window(Home).Property(hades.dv.guistep)] GUI-val</value>
@@ -271,9 +293,9 @@
 	</variable>
 	<variable name="WndHadesOutAdaptVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),brighter)">Igen: világosabb a kijelzőnél$INFO[Window(Home).Property(hades.out.adaptpeaks), (, nits)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),always)">Igen: mindig (a beállítás)$INFO[Window(Home).Property(hades.out.adaptpeaks), (, nits)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),always)">Igen: mindig (a te beállításod)$INFO[Window(Home).Property(hades.out.adaptpeaks), (, nits)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.adapt),notbrighter)">Nem: nem fényesebb a kijelzőnél</value>
-		<value>Nem (a kodi.log megmondja, miért)</value>
+		<value>Nem (lásd kodi.log)</value>
 	</variable>
 	<variable name="WndHadesOutCllVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.cll),none)">nincs megadva</value>
@@ -281,42 +303,43 @@
 	</variable>
 	<variable name="WndHadesOutColorspaceVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.colour))">$INFO[Window(Home).Property(hades.out.colour)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),Default)">alapértelmezett (a mód szerint)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),Default)">ennek a módnak az alapértéke</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_RGB)">BT.2020 RGB</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_YCC)">BT.2020 YCbCr</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.colorspace),DCI-P3_RGB_D65)">P3-D65 RGB</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.colorspace))">$INFO[Window(Home).Property(hades.out.colorspace)]</value>
-		<value>nem ismert</value>
+		<value>ismeretlen</value>
 	</variable>
 	<variable name="WndHadesOutContentVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),cinema)">Mozi</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),game)">Játék</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),graphics)">Számítógépes grafika</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),photo)">Fotó</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),none)">Nincs megadva</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.content),none)">Nincs jelezve</value>
 	</variable>
 	<variable name="WndHadesOutDepthVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),dv) + String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency) + String.IsEqual(Window(Home).Property(hades.dv.signal),rgb)">RGB, 8 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),dv) + String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency)">YCbCr 4:2:2, 12 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),dv)">8 bit (benne 12 bites DV)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link) + String.IsEqual(Window(Home).Property(hades.out.depthwhy),setting)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (8 bites RGB beállítás)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link) + String.IsEqual(Window(Home).Property(hades.out.depthwhy),link)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (amennyit a kapcsolat visz)</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link) + String.IsEqual(Window(Home).Property(hades.out.depthwhy),link)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (kapcsolati korlát)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),link)">$INFO[Window(Home).Property(hades.out.depth)] bits, $INFO[Window(Home).Property(hades.out.linkformat)] (az illesztőprogram szerint)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),reported)">$INFO[Window(Home).Property(hades.out.depth)] bits (az illesztőprogram szerint)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),fixed)">$INFO[Window(Home).Property(hades.out.depth)] bits (rögzített)</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),upto)">legfeljebb $INFO[Window(Home).Property(hades.out.depth)] bits; az illesztő választ</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),driver)">az illesztő választ</value>
-		<value>nem ismert</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),upto)">legfeljebb $INFO[Window(Home).Property(hades.out.depth)] bits; az illesztőprogram választ</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.depthkind),driver)">az illesztőprogram választ</value>
+		<value>ismeretlen</value>
 	</variable>
 	<variable name="WndHadesOutDisplayVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.display))">$INFO[Window(Home).Property(hades.out.display)]</value>
-		<value>nem ismert</value>
+		<value>ismeretlen</value>
 	</variable>
 	<variable name="WndHadesOutFbVar">
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.plane),video)">a videó saját síkon</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.plane),video)">videó külön síkon</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.fbdepth),16f)">RGB 16 bit lebegőpontos$INFO[Window(Home).Property(hades.out.fbformat), (,)]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.fbdepth))">RGB $INFO[Window(Home).Property(hades.out.fbdepth)] bits$INFO[Window(Home).Property(hades.out.fbformat), (,)]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.fbformat))">$INFO[Window(Home).Property(hades.out.fbformat)]</value>
-		<value>nem ismert</value>
+		<value>ismeretlen</value>
 	</variable>
 	<variable name="WndHadesOutHdr10PlusCurveVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.hdr10plus.anchors),0)">nincs</value>
@@ -339,7 +362,7 @@
 	</variable>
 	<variable name="WndHadesOutStereo3DByVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),chosen)">, 3D-hez választva</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),notpossible)">, a 3D választás nem lehetséges</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),notpossible)">, 3D választás nem érhető el</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),notchecked)">, A HDR 3D-ben még nincs ellenőrizve</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),hdrworks)">, ellenőrizve: a HDR működik</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo3dby),nohdr)">, ellenőrizve: nincs HDR 3D-ben</value>
@@ -357,13 +380,14 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sbs) + !String.IsEmpty(Window(Home).Property(hades.out.stereo3d))">3D egymás mellett, $VAR[WndHadesOutStereo3DVar]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),other) + !String.IsEmpty(Window(Home).Property(hades.out.stereo3d))">3D, $VAR[WndHadesOutStereo3DVar]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),fp)">Frame packing: mindkét szem teljes felbontásban</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),tab)">Egymás alatt (fél felbontás), jelezve a kijelzőnek</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sbs)">Egymás mellett (fél felbontás), jelezve a kijelzőnek</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),overunder)">Egymás alatt, jelzés nélkül: állítsd a kijelzőt kézzel 3D-re</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sidebyside)">Egymás mellett, jelzés nélkül: állítsd a kijelzőt kézzel 3D-re</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),tab)">Alul / felül (fél), 3D jellel</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sbs)">Egymás mellett (fél), 3D jellel</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),overunder)">Alul / felül, nincs 3D jel: kapcsold a kijelzőt 3D-re</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sidebyside)">Egymás mellett, nincs 3D jel: kapcsold a kijelzőt 3D-re</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),other)">Másik 3D elrendezés</value>
 	</variable>
 	<variable name="WndHadesOvAudioOutVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.format),binaural)">$LOCALIZE[67450]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm)">PCM, dekódolva</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.path))">$VAR[WndHadesAudioOutVar]</value>
 	</variable>
@@ -373,7 +397,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.state),hdr10) + String.IsEqual(Window(Home).Property(hades.dv.hdr10plus),yes)">Újraépítve, HDR10+-ként elküldve</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.state),hdr10)">Újraépítve, HDR10-ként elküldve</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.state),sdr)">Újraépítve, SDR-re leképezve</value>
-		<value>Hagyományos, nincs Dolby Vision</value>
+		<value>Dolby Vision nélkül</value>
 	</variable>
 	<variable name="WndHadesOvDecodingVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.video.decoding),hw)">Videokártya$INFO[Window(Home).Property(hades.video.api), (,)]</value>
@@ -392,15 +416,20 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.sum.vbadge))">$INFO[Window(Home).Property(hades.sum.vbadge)]</value>
 		<value>$VAR[WndHadesSourceFormatVar]</value>
 	</variable>
+	<variable name="WndHadesOvFilmLineVar">
+		<value condition="String.IsEmpty(VideoPlayer.VideoCodec)">$INFO[Window(Home).Property(hades.video.bitrate),, Mb/s]</value>
+		<value>$VAR[WndHadesFilmCodecVar]$INFO[Window(Home).Property(hades.video.bitrate),$COMMA , Mb/s]</value>
+	</variable>
 	<variable name="WndHadesOvFilmSoundVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.sum.abadge))">$INFO[Window(Home).Property(hades.sum.abadge)]</value>
-		<value>$VAR[WndHadesAudioCodecVar]</value>
+		<value>$VAR[WndHadesFilmSoundCodecVar]</value>
 	</variable>
 	<variable name="WndHadesOvGpuVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.gpufilm))">$INFO[Window(Home).Property(hades.dv.gpufilm),, ms]$INFO[Window(Home).Property(hades.dv.headroomfilm), (, ms tartalék)]</value>
 		<value>$INFO[Window(Home).Property(hades.dv.gpu),, ms ezzel a panellel]</value>
 	</variable>
 	<variable name="WndHadesOvLinkVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),dv) + String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency) + String.IsEqual(Window(Home).Property(hades.dv.signal),rgb)">RGB, 8 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),dv) + String.IsEqual(Window(Home).Property(hades.dv.transport),lowlatency)">YCbCr 4:2:2, 12 bits</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),dv)">DV 12 bit 8 bites RGB-ben</value>
 		<value>$VAR[WndHadesOutDepthVar]</value>
@@ -409,7 +438,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),fp)">$INFO[Window(Home).Property(hades.out.mode3d)], 3D frame packing</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),tab)">$INFO[Window(Home).Property(hades.out.mode3d)], 3D alul / felül</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),sbs)">$INFO[Window(Home).Property(hades.out.mode3d)], 3D egymás mellett</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),overunder) | String.IsEqual(Window(Home).Property(hades.out.stereo),sidebyside)">$INFO[Window(Home).Property(hades.out.mode3d)], 3D nincs jelezve</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),overunder) | String.IsEqual(Window(Home).Property(hades.out.stereo),sidebyside)">$INFO[Window(Home).Property(hades.out.mode3d)], nincs 3D jel</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.stereo),other)">$INFO[Window(Home).Property(hades.out.mode3d)], 3D</value>
 		<value>$INFO[Window(Home).Property(hades.out.mode)]</value>
 	</variable>
@@ -425,7 +454,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr) + [String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_RGB) | String.IsEqual(Window(Home).Property(hades.out.colorspace),BT2020_YCC)]">SDR (BT.2020)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr) + String.IsEqual(Window(Home).Property(hades.out.colorspace),DCI-P3_RGB_D65)">SDR (P3-D65)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.signal),sdr)">SDR</value>
-		<value>nem ismert</value>
+		<value>ismeretlen</value>
 	</variable>
 	<variable name="WndHadesOvSignallingVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.dv.vsif),hdmi14b)">HDMI 1.4b vendor InfoFrame</value>
@@ -433,11 +462,12 @@
 	</variable>
 	<variable name="WndHadesOvSoundSignalVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),bitstream)">$VAR[WndHadesAudioBitstreamVar]$INFO[VideoPlayer.AudioChannels(DefaultLayout),$COMMA ]$INFO[Window(Home).Property(hades.audio.srcrate),$COMMA , kHz]</value>
-		<value>$VAR[WndHadesAudioSignalVar]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.bits),float)">PCM, $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz], lebegőpontos</value>
+		<value>PCM, $INFO[Window(Home).Property(hades.audio.channels)] x $INFO[Window(Home).Property(hades.audio.rate),, kHz]$INFO[Window(Home).Property(hades.audio.bits),$COMMA , bits]</value>
 	</variable>
 	<variable name="WndHadesOvSubtitlesVar">
-		<value condition="VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage) + !String.IsEqual(VideoPlayer.SubtitlesLanguage,und)">$INFO[VideoPlayer.SubtitlesLanguage]$VAR[WndHadesSubtitleCodecVar, (,)]</value>
-		<value condition="VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled">$LOCALIZE[305]$VAR[WndHadesSubtitleCodecVar, (,)]</value>
+		<value condition="VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitleLanguageEx) + !String.IsEqual(VideoPlayer.SubtitlesLanguage,und)">$INFO[VideoPlayer.SubtitleLanguageEx]$VAR[WndHadesFilmSubtitleCodecVar, (,)]</value>
+		<value condition="VideoPlayer.HasSubtitles + VideoPlayer.SubtitlesEnabled">$LOCALIZE[305]$VAR[WndHadesFilmSubtitleCodecVar, (,)]</value>
 		<value>Ki</value>
 	</variable>
 	<variable name="WndHadesPanelValuesVar">
@@ -447,15 +477,23 @@
 	<variable name="WndHadesPathDecodeVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.video.decoding))">$VAR[WndHadesOvDecodingVar]</value>
 		<value condition="!String.IsEmpty(Player.Process(videodecoder))">$INFO[Player.Process(videodecoder)]$VAR[WndHadesVideoHWDecoderVar, (,)]</value>
-		<value>nem ismert</value>
+		<value>ismeretlen</value>
 	</variable>
 	<variable name="WndHadesPathHealthVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.shown))">Az utolsó 10 mp: $INFO[Window(Home).Property(hades.dv.shown),, képkockák]$INFO[Window(Home).Property(hades.dv.notshown),$COMMA , sikertelen]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.play.dropped))">Eldobva $INFO[Window(Home).Property(hades.play.dropped)], Kihagyva $INFO[Window(Home).Property(hades.play.skipped)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.shown))">Az utolsó 10 mp: $INFO[Window(Home).Property(hades.dv.shown),, képkocka]$INFO[Window(Home).Property(hades.dv.notshown),$COMMA , sikertelen]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.ev.lost))">$LOCALIZE[67409]: $INFO[Window(Home).Property(hades.ev.lost)]</value>
 	</variable>
 	<variable name="WndHadesPathPictureVar">
 		<value condition="String.IsEqual(VideoPlayer.HdrType,dolbyvision)">$VAR[WndHadesOvDVOutVar]</value>
 		<value>$VAR[WndHadesOvDecodingVar]</value>
+	</variable>
+	<variable name="WndHadesPcmFormatVar">
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),pcm) + String.IsEqual(Window(Home).Property(hades.audio.format),binaural)">$LOCALIZE[67450]</value>
+		<value>PCM</value>
+	</variable>
+	<variable name="WndHadesPictureAreaVar">
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.video.area))">$INFO[Window(Home).Property(hades.video.area)]</value>
+		<value>még nem ismert</value>
 	</variable>
 	<variable name="WndHadesSoundCardVar">
 		<value condition="!String.IsEmpty(VideoPlayer.AudioCodec)">$MAP[WndHadesAltAudioMap, VideoPlayer.AudioCodec]</value>
@@ -463,25 +501,23 @@
 		<value>nincs</value>
 	</variable>
 	<variable name="WndHadesSoundLayoutVar">
+		<value condition="String.IsEmpty(VideoPlayer.AudioCodec) + String.IsEmpty(MusicPlayer.Codec)" />
 		<value condition="!String.IsEmpty(Player.Process(audiochannels))">$INFO[VideoPlayer.AudioChannels,,: ]$INFO[Player.Process(audiochannels)]</value>
 		<value>$INFO[VideoPlayer.AudioChannels]</value>
 	</variable>
 	<variable name="WndHadesSoundOutVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.path),bitstream)">$VAR[WndHadesAudioBitstreamVar]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.audio.path))">$VAR[WndHadesOvAudioOutVar]</value>
-		<value>nem ismert</value>
+		<value>ismeretlen</value>
 	</variable>
 	<variable name="WndHadesSoundWhyVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),syncdisplay)">$LOCALIZE[13510]: $LOCALIZE[305]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),passthroughoff)">A hangtovábbítás ki van kapcsolva a hangbeállításokban</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),codecoff)">Ennek a formátumnak a továbbítása ki van kapcsolva a hangbeállításokban</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.audio.why),notdeclared)">$LOCALIZE[67553]</value>
 	</variable>
 	<variable name="WndHadesSourceFormatVar">
-		<value condition="String.IsEqual(VideoPlayer.HdrType,hdr10) + String.IsEqual(Window(Home).Property(hades.video.hdr10plus),yes)">HDR10+</value>
-		<value condition="!String.IsEmpty(VideoPlayer.HdrType)">$MAP[WndHadesHdrMap, VideoPlayer.HdrType]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.src.hdrtype),hlg)">HLG</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.src.hdrtype),hdr10plus)">HDR10+</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.src.hdrtype),hdr10)">HDR10</value>
+		<value>$MAP[WndHadesHdrMap, VideoPlayer.HdrType]</value>
 		<value>SDR</value>
 	</variable>
 	<variable name="WndHadesSrcCllVar">
@@ -491,52 +527,51 @@
 	<variable name="WndHadesStripGpuVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gpu))">$INFO[Window(Home).Property(hades.sys.gpu),,%]$INFO[Window(Home).Property(hades.sys.gputemp),$COMMA ,]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.sys.gputemp))">$INFO[Window(Home).Property(hades.sys.gputemp)]</value>
-		<value>nem ismert</value>
-	</variable>
-	<variable name="WndHadesSubtitleCodecVar">
-		<value condition="Window.IsActive(fullscreenvideo)">$MAP[WndHadesCodecMap, VideoPlayer.SubtitleCodec]</value>
+		<value>ismeretlen</value>
 	</variable>
 	<variable name="WndHadesSumHeadVar">
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv)">Dolby Vision, ahogy a kijelződ várja</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv)">Videókimenet (Dolby Vision)</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv_hdr10)">HDR10, nem Dolby Vision</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),dv_sdr)">SDR, nem Dolby Vision</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10plus)">HDR10+, ahogy a film készült</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10plus)">HDR10+, eredeti formátum</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10plus_hdr10)">$LOCALIZE[66634]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10)">HDR10, ahogy a film készült</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10)">HDR10, eredeti formátum</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr10_adapted)">HDR10, a TV-hez igazítva</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),sdr_as_hdr10)">SDR, HDR10-ként küldve</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hlg)">HLG, ahogy a film készült</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),sdr)">SDR, ahogy a film készült</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr_lost)">SDR: a kijelző nem kap jelzést, hogy ez a videó HDR</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),sdr_as_dv)">$LOCALIZE[67775]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hlg)">HLG, eredeti formátum</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),sdr)">SDR, eredeti formátum</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr_lost)">SDR: a TV nem kap HDR jelet</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.head),hdr_as_sdr)">SDR, a kijelzőbeállítások szerint</value>
 		<value>Lejátszóinformáció</value>
 	</variable>
 	<variable name="WndHadesSumSubVar">
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),ok)">Minden a tervezett módon működik.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),ok)">Nincs lejátszási figyelmeztetés.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),dv_not_native)">Nem Dolby Visionként küldve: $VAR[WndHadesDVReasonVar].</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_to_sdr)">A Dolby Vision SDR-re van leképezve ennél a kijelzőnél.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_not_sent)">A TV nem kap jelzést arról, hogy ez a videó HDR: $VAR[WndHadesHdrWhyVar].</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_not_sent)">Nem HDR-ként küldve: $VAR[WndHadesHdrWhyVar].</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_failed)">$INFO[Window(Home).Property(hades.sum.arg)] képkockát nem sikerült megjeleníteni az utolsó 10 másodpercben.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_dropped)">$INFO[Window(Home).Property(hades.sum.arg)] képkockát dobott el a lejátszó az egyenletes lejátszás utolsó 30 másodpercében.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_skipped)">$INFO[Window(Home).Property(hades.sum.arg)] képkocka érkezett túl későn a kijelzőhöz az egyenletes lejátszás utolsó 30 másodpercében.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_gpu)">A képkockák túl későn érkeznek a kijelzőhöz: a grafika foglalt, kihasználtsága $INFO[Window(Home).Property(hades.sum.arg)] %.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_gpu)">A képkockák túl későn érnek a kijelzőhöz: a videokártya foglalt, kihasználtsága $INFO[Window(Home).Property(hades.sum.arg)] %.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),frames_buffering)">Képkockák vesztek el pufferelés közben: a hálózat vagy a forrás nem bírja a tempót.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),source_slow)">$LOCALIZE[66140].</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),step_down)">A grafikus kártyád nem tud minden képkockát teljes pontossággal kirajzolni: a rajzolás egyszerűsített (lásd: Rendszer).</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),step_down)">A videokártyád nem tud minden képkockát teljes pontossággal megrajzolni: a rajzolás egyszerűsödik (lásd: Rendszer).</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),fel_resync)">Ezen a képkockán az alapkép látható a FEL további részletei nélkül.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),fel_gone)">$LOCALIZE[67563]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),rate_mismatch)">A mozgás egyenetlen lehet: a kijelző képfrissítési frekvenciája nem egyezik a videóéval.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),audio_decoded)">A hang PCM-re van dekódolva: $VAR[WndHadesAudioWhyVar].</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),unknown_output)">Azt, hogy a kijelző mit kap, nem sikerült kiolvasni a grafikus illesztőből.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),unknown_output)">A videokimenet nincs megerősítve.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),slow)">Vissza 2D-re: a processzor nem tudta időben dekódolni a 3D videó mindkét nézetét.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),dvipt)">Dolby Vision 3D (20-as profil): az egyik nézet 2D-ben látszik, a metaadataival újraépítve.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),draw)">$LOCALIZE[66952]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),copy)">$LOCALIZE[66953]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),second_view) + String.IsEqual(Window(Home).Property(hades.sum.arg),paced)">$LOCALIZE[66954]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_as_sdr)">Ez a HDR videó SDR-ként megy ki, ahogy a "HDR videók lejátszása SDR-ként" kéri.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_dv) + String.IsEqual(Window(Home).Property(hades.sum.arg),hdr10plus)">Nem Dolby Visionként küldve: ez a kijelző fogad HDR10+-t, és a videó saját HDR10+-át kapja.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr_as_sdr)">Ez a HDR videó SDR-ként megy ki a „HDR videók lejátszása SDR-ként” miatt.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_dv) + String.IsEqual(Window(Home).Property(hades.sum.arg),hdr10plus)">Nem Dolby Visionként küldve: ez a kijelző fogadja a HDR10+-t, és a videó saját HDR10+-át kapja.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_dv) + String.IsEqual(Window(Home).Property(hades.sum.arg),choice)">Nem Dolby Visionként küldve: ehhez a videóhoz másik kimenetet választottál.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_dv) + String.IsEqual(Window(Home).Property(hades.sum.arg),nodv)">Nem Dolby Visionként küldve: $VAR[WndHadesDVReasonVar].</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_as_dv)">Dolby Visionként küldve, ahogy a "HDR10+ videók lejátszása Dolby Visionként" (Mindig) kéri, bár ez a kijelző fogad HDR10+-t.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_as_dv)">Dolby Visionként küldve, ahogy a „HDR10+ videók lejátszása Dolby Visionként” (Mindig) kéri, bár ez a kijelző fogadja a HDR10+-t.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_sent) + String.IsEqual(Window(Home).Property(hades.sum.arg),display)">$LOCALIZE[66635]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_sent) + String.IsEqual(Window(Home).Property(hades.sum.arg),driver)">$LOCALIZE[66636]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.code),hdr10plus_not_sent) + String.IsEqual(Window(Home).Property(hades.sum.arg),displayport)">$LOCALIZE[66637]</value>
@@ -550,25 +585,27 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),rate)">Kapcsold be a "Kijelző képfrissítési frekvenciájának igazítása" beállítást a lejátszóbeállításokban.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr)">Ellenőrizd e kijelzőbemenet HDR beállítását és a Hades kijelzőbeállításait.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdrgmp)">Kapcsold be a „HDR HDMI-n ezen az Intel grafikán” beállítást a Rendszer &gt; HDR alatt (Profi szint); a következő indítástól lép életbe.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),llpeak)">$LOCALIZE[67788]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),sync)">Kapcsold ki a lejátszás szinkronizálását a kijelzőhöz, hogy a hang érintetlenül menjen ki.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),passthrough)">Kapcsold be a hangtovábbítás engedélyezését a hangbeállításokban, hogy a hang érintetlenül menjen ki.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),codec)">Kapcsold be ennek a formátumnak a továbbítását a hangbeállításokban, hogy a hang érintetlenül menjen ki.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),converteron)">Állítsd vissza a "Dolby Vision kijelzőátalakítón keresztül" beállítást Automatikusra a kijelzőbeállításokban.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),convertertry)">A kipróbáláshoz állítsd a "Dolby Vision kijelzőátalakítón keresztül" beállítást Be értékre a kijelzőbeállításokban, és vissza Automatikusra, ha a kép elmegy.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),port)">Csatlakoztasd a kijelzőt egy olyan HDMI kimenetre, amelyet a grafikus kártya maga hajt, DisplayPort vagy USB-C adapter nélkül.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),anyway)">$LOCALIZE[67554]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),converteron)">Állítsd vissza a Dolby Vision kijelzőátalakítón keresztül beállítást Automatikusra a kijelzőbeállításokban.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),convertertry)">A kipróbáláshoz állítsd a Dolby Vision kijelzőátalakítón keresztül beállítást Be értékre a kijelzőbeállításokban, és vissza Automatikusra, ha a kép elmegy.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),port)">Csatlakoztasd a TV-t olyan HDMI kimenethez, amelyet a videokártya maga hajt, DisplayPort vagy USB-C adapter nélkül.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),lowerbitrate)">$LOCALIZE[66141].</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),system)">Lásd a Rendszer oldalt.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdrassdr)">Hogy HDR-ként menjen ki, állítsd a „HDR videók lejátszása SDR-ként” beállítást Soha-ra (Beállítások &gt; Rendszer &gt; HDR, Haladó szint).</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),ratemode)">A "Kijelző képfrissítési frekvenciájának igazítása" be van kapcsolva, de a kijelzőnek nincs módja ennek a videónak a frekvenciáján (vagy a kijelzőbeállítások fehérlistája kihagyja).</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),ratemode)">A „Képfrissítési gyakoriság beállítása” be van kapcsolva, de a kijelzőnek nincs módja ennek a videónak a frekvenciáján (vagy a kijelzőbeállítások engedélyezőlistája kihagyja).</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),dvthisvideo)">Hogy Dolby Visionként menjen ki, válaszd a Dolby Visiont a lenti gombbal, vagy a lejátszó beállításaiban a "HDR kimenet (ez a videó)" alatt.</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr10plusmode)">Itt a saját HDR10+ hűbb: a "HDR10+ videók lejátszása Dolby Visionként" alatt válaszd a "Ahol a kijelzőn nincs HDR10+" lehetőséget.</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr10plusmode)">Itt a videó saját HDR10+-a a hűbb: a „HDR10+ videók lejátszása Dolby Visionként” beállításnál válaszd az „Ha a kijelzőn nincs HDR10+” lehetőséget.</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr10plusdv)">$LOCALIZE[66640]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.sum.todo),hdr10plusdp)">$LOCALIZE[66641]</value>
 	</variable>
 	<variable name="WndHadesSysCableVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.link))">$VAR[WndHadesSysLinkVar]</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.connector))">$INFO[Window(Home).Property(hades.out.connector)]</value>
-		<value>nem ismert</value>
+		<value>ismeretlen</value>
 	</variable>
 	<variable name="WndHadesSysFormatVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.pixelformat),rgb)">RGB</value>
@@ -576,7 +613,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.pixelformat),422)">YCbCr 4:2:2</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.pixelformat),420)">YCbCr 4:2:0</value>
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.linkformat))">$INFO[Window(Home).Property(hades.out.linkformat)]</value>
-		<value>az illesztő nem mondja meg</value>
+		<value>nincs adat</value>
 	</variable>
 	<variable name="WndHadesSysGpuTimeVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.gpufilm))">$INFO[Window(Home).Property(hades.dv.gpufilm),, ms]$INFO[Window(Home).Property(hades.dv.gpu),$COMMA , ms ezzel a panellel]</value>
@@ -588,22 +625,22 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.link),tmdsscrambled)">TMDS, kódolt$INFO[Window(Home).Property(hades.out.tmdsmhz),$COMMA , MHz]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.link),tmds)">TMDS$INFO[Window(Home).Property(hades.out.tmdsmhz),$COMMA , MHz]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.link),dp)">DisplayPort</value>
-		<value>az illesztő nem mondja meg</value>
+		<value>nincs adat</value>
 	</variable>
 	<variable name="WndHadesSysVrrVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),follows)">Be: a frissítés követi a videót</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),repeats)">$INFO[Window(Home).Property(hades.out.vrrtext)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),checking)">Ellenőrzés</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),samerate)">Be, a mód saját frekvenciáján</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),fixed)">Nincs bekapcsolva: a mód követi a videót</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),nomode)">Nincs bekapcsolva: nincs mód a videó frekvenciáján</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),fixed)">Ki: a mód a videót követi</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),nomode)">Ki: nincs mód a videó frekvenciáján</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),dv)">Ki: a Dolby Vision módot vált</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),on)">Be</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),setting)">Ki, a Rendszer &gt; Kijelző beállítás szerint</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),held)">HDR10+ miatt visszatartva</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),held)">HDR10+ alatt ki</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),offered)">Támogatott, nincs használatban</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.out.vrr),none)">A kijelző nem kínálja</value>
-		<value>az illesztő nem mondja meg</value>
+		<value>nincs adat</value>
 	</variable>
 	<variable name="WndHadesSysWorkVar">
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.dv.headroomfilm))">$INFO[Window(Home).Property(hades.dv.headroomfilm),, ms tartalék]</value>
@@ -612,7 +649,10 @@
 	</variable>
 	<variable name="WndHadesTermVar">
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),help)">$LOCALIZE[66143]</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),area) + String.IsEqual(Window(Home).Property(hades.video.areafrom),measured)">$LOCALIZE[66150] $INFO[Window(Home).Property(hades.video.area),,: ]Hades mérte a képből</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),area) + String.IsEqual(Window(Home).Property(hades.video.areafrom),film)">$LOCALIZE[66150] $LOCALIZE[66761]$INFO[Window(Home).Property(hades.video.area),: ]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),area)">$LOCALIZE[66150]</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),second)">$LOCALIZE[67546]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),mastering)">$LOCALIZE[66151]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),light)">$LOCALIZE[66152]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),layers)">$LOCALIZE[66153]</value>
@@ -645,12 +685,14 @@
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),offers)">$LOCALIZE[67431]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),tracks)">$LOCALIZE[67432]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),speakers)">$LOCALIZE[67433]</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),receiver)">$LOCALIZE[67532]</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),television)">$LOCALIZE[67789]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),work)">$LOCALIZE[67434]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),lost)">$LOCALIZE[67435]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),versions)">$LOCALIZE[67436]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),connection)">$LOCALIZE[67437]</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),live)">$LOCALIZE[67438]</value>
-		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),sync)">Az, hogy a kép a hangjával együtt hagyja-e el ezt az eszközt. A TV vagy az erősítő által okozott kép- vagy hangkésés nincs benne: azt a „Hang eltolás” pótolja a videó hangbeállításaiban.</value>
+		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),sync)">Azt mutatja, hogy a kép és a hang együtt hagyja-e el ezt az eszközt. A TV vagy az erősítő által hozzáadott késés nincs benne: azt a videó hangbeállításai között a „Hang eltolás” javítja.</value>
 		<value condition="String.IsEqual(Window(Home).Property(HadesPanelTerm),eyes)">Az, amit egy-egy szem kap a képernyőn egy 3D videóból, zárójelben pedig az, amennyije a videóban van. Az egymás melletti és egymás alatti formátumnál a két szem osztozik a képernyőn; a frame packing mindkettőnek teljes képet ad.</value>
 	</variable>
 	<variable name="WndHadesTvAudioVar">
@@ -662,7 +704,7 @@
 		<value condition="String.IsEqual(Window(Home).Property(hades.tv.dv),std)">Standard$INFO[Window(Home).Property(hades.tv.dvversion), (v,)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.tv.dv),ll)">Csak Low-Latency$INFO[Window(Home).Property(hades.tv.dvversion), (v,)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(hades.tv.dv),old)">HDMI 1.4b jelzés$INFO[Window(Home).Property(hades.tv.dvversion), (v,)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(hades.tv.dv),unread)">A Hades által nem használható blokk$INFO[Window(Home).Property(hades.tv.dvversion), (v,)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(hades.tv.dv),unread)">Adat, amelyet a Hades nem tud használni$INFO[Window(Home).Property(hades.tv.dvversion), (v,)]</value>
 		<value>Nincs támogatva</value>
 	</variable>
 	<variable name="WndHadesTvFeaturesVar">
@@ -693,10 +735,6 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.tv.vrrmax))">$INFO[Window(Home).Property(hades.tv.vrrmin)] – $INFO[Window(Home).Property(hades.tv.vrrmax),, Hz]</value>
 		<value>legalább $INFO[Window(Home).Property(hades.tv.vrrmin),, Hz]</value>
 	</variable>
-	<variable name="WndHadesVideoCodecVar">
-		<value condition="Window.IsActive(fullscreenvideo)">$MAP[WndHadesCodecMap, VideoPlayer.VideoCodec]</value>
-		<value>$MAP[WndHadesCodecMap, ListItem.VideoCodec]</value>
-	</variable>
 	<variable name="WndHadesVideoColorVar">
 		<value condition="String.IsEqual(Window(Home).Property(hades.video.colorkind),iptpqc2)">IPT-PQ-c2 (Dolby Vision)</value>
 		<value>$INFO[Window(Home).Property(hades.video.color)]</value>
@@ -709,15 +747,11 @@
 		<value condition="!String.IsEmpty(Window(Home).Property(hades.out.mode))">$INFO[Window(Home).Property(hades.out.mode)]</value>
 		<value>$INFO[System.ScreenResolution]</value>
 	</variable>
-	<variable name="WndHadesVideoResolutionTypeVar">
-		<value condition="Window.IsActive(fullscreenvideo)">$MAP[WndHadesResolutionMap, VideoPlayer.VideoResolution]</value>
-		<value>$MAP[WndHadesResolutionMap, ListItem.VideoResolution]</value>
-	</variable>
 	<variable name="WndHadesVideoSizeVar">
-		<value condition="!String.IsEmpty(Window(Home).Property(hades.video.size))">$INFO[Window(Home).Property(hades.video.size)]$INFO[Player.Process(videoscantype)]$INFO[Player.Process(videofps),$COMMA , fps]$INFO[VideoPlayer.VideoResolution, (]$VAR[WndHadesVideoResolutionTypeVar, ,)]</value>
-		<value>$INFO[VideoPlayer.VideoResolution] $VAR[WndHadesVideoResolutionTypeVar]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(hades.video.size))">$INFO[Window(Home).Property(hades.video.size)]$INFO[Player.Process(videoscantype)]$INFO[Player.Process(videofps),$COMMA , fps]$INFO[VideoPlayer.VideoResolution, (]$VAR[WndHadesFilmResolutionVar, ,)]</value>
+		<value>$INFO[VideoPlayer.VideoResolution] $VAR[WndHadesFilmResolutionVar]</value>
 	</variable>
-	<map name="WndHadesAltAudioMap" ref="HadesCodecMap">
+	<map name="WndHadesAltAudioMap" ref="WndHadesCodecMap">
 		<entry key="dtshd_ma_x">DTS-HD MA / DTS:X</entry>
 		<entry key="dtshd_ma_x_imax">DTS-HD MA / DTS:X IMAX</entry>
 		<entry key="eac3_ddp_atmos">Dolby Digital+ / Atmos</entry>
@@ -1126,6 +1160,9 @@
 	<include name="WndHadesPanelEvent">
 		<param name="time" />
 		<param name="text" />
+		<param name="why" />
+		<param name="whyvisible">false</param>
+		<param name="shape">false</param>
 		<param name="visible">true</param>
 		<param name="explained">false</param>
 		<param name="id">0</param>
@@ -1165,6 +1202,8 @@
 						<param name="down" value="$PARAM[down]" />
 						<param name="before" value="$PARAM[before]" />
 						<param name="after" value="$PARAM[after]" />
+						<param name="event" value="true" />
+						<param name="shape" value="$PARAM[shape]" />
 						<param name="name" value="$PARAM[time]" />
 						<param name="height" value="36" />
 					</include>
@@ -1173,10 +1212,31 @@
 					<left>106</left>
 					<top>1</top>
 					<width>454</width>
-					<height min="1" max="78">auto</height>
+					<height min="1" max="110">auto</height>
 					<font>HadesPanel</font>
 					<textcolor>FFF7F6F2</textcolor>
 					<label>$PARAM[text]</label>
+					<visible>![$PARAM[shape]]</visible>
+				</control>
+				<control type="textbox">
+					<left>106</left>
+					<top>1</top>
+					<width>454</width>
+					<height min="1" max="110">auto</height>
+					<font>HadesPanel</font>
+					<textcolor>FF7FA6EE</textcolor>
+					<label>$PARAM[text]</label>
+					<visible>$PARAM[shape]</visible>
+				</control>
+				<control type="textbox">
+					<left>106</left>
+					<top>1</top>
+					<width>454</width>
+					<height min="1" max="207">auto</height>
+					<font>HadesPanel</font>
+					<textcolor>FFA3A8B2</textcolor>
+					<label>$PARAM[why]</label>
+					<visible>$PARAM[whyvisible]</visible>
 				</control>
 				<control type="image">
 					<left>0</left>
@@ -1296,6 +1356,7 @@
 		<param name="namewidth">250</param>
 		<param name="valuewidth">280</param>
 		<param name="height">36</param>
+		<param name="line">36</param>
 		<param name="scroll">true</param>
 		<param name="barred">false</param>
 		<param name="bar" />
@@ -1315,18 +1376,19 @@
 					<left>0</left>
 					<top>0</top>
 					<width>$PARAM[namewidth]</width>
-					<height>$PARAM[height]</height>
+					<height>$PARAM[line]</height>
 					<aligny>center</aligny>
 					<font>HadesPanel</font>
 					<textcolor>FFA3A8B2</textcolor>
 					<label>$PARAM[name]</label>
 					<scroll>true</scroll>
+					<reaches>true</reaches>
 				</control>
 				<control type="label">
 					<left>$PARAM[namewidth]</left>
 					<top>0</top>
 					<width>$PARAM[valuewidth]</width>
-					<height>$PARAM[height]</height>
+					<height>$PARAM[line]</height>
 					<align>right</align>
 					<aligny>center</aligny>
 					<font>$PARAM[font]</font>
@@ -1353,7 +1415,7 @@
 					<param name="before" value="$PARAM[before]" />
 					<param name="after" value="$PARAM[after]" />
 					<param name="name" value="$PARAM[name]" />
-					<param name="height" value="$PARAM[height]" />
+					<param name="height" value="$PARAM[line]" />
 				</include>
 			</control>
 		</definition>
@@ -1364,7 +1426,7 @@
 		<definition>
 			<control type="progress">
 				<left>0</left>
-				<bottom>0</bottom>
+				<bottom>2</bottom>
 				<width>$PARAM[width]</width>
 				<height>6</height>
 				<info>$PARAM[bar]</info>
@@ -1406,6 +1468,7 @@
 					<textcolor>FFA3A8B2</textcolor>
 					<label>$PARAM[name]</label>
 					<scroll>true</scroll>
+					<reaches>true</reaches>
 				</control>
 				<control type="label">
 					<left>$PARAM[namewidth]</left>
@@ -1496,6 +1559,7 @@
 						<textcolor>FFA3A8B2</textcolor>
 						<label>$PARAM[name]</label>
 						<scroll>true</scroll>
+						<reaches>true</reaches>
 					</control>
 					<include content="HadesPanelTerm" condition="$PARAM[explained]">
 						<param name="id" value="$PARAM[id]" />
@@ -1582,6 +1646,7 @@
 						<textcolor>FFA3A8B2</textcolor>
 						<label>$PARAM[name]</label>
 						<scroll>true</scroll>
+						<reaches>true</reaches>
 					</control>
 					<include content="HadesPanelTerm" condition="$PARAM[explained]">
 						<param name="id" value="$PARAM[id]" />
@@ -1643,6 +1708,8 @@
 		<param name="explained">true</param>
 		<param name="id">0</param>
 		<param name="term" />
+		<param name="event">false</param>
+		<param name="shape">false</param>
 		<param name="up">0</param>
 		<param name="down">0</param>
 		<param name="before">0</param>
@@ -1668,11 +1735,20 @@
 				<texturefocus border="14" colordiffuse="FFF7F6F2">special://xbmc/system/hades/shapes/r14.png</texturefocus>
 				<texturenofocus />
 				<onfocus>SetProperty(HadesPanelTerm,$PARAM[term],Home)</onfocus>
+				<include content="HadesPanelTermShape" condition="$PARAM[event]">
+					<param name="shape" value="$PARAM[shape]" />
+				</include>
 				<onup>$PARAM[up]</onup>
 				<ondown>$PARAM[down]</ondown>
 				<onleft>$PARAM[before]</onleft>
 				<onright>$PARAM[after]</onright>
 			</control>
+		</definition>
+	</include>
+	<include name="WndHadesPanelTermShape">
+		<param name="shape">false</param>
+		<definition>
+			<onfocus condition="$PARAM[shape]">SetProperty(HadesPanelTerm,area,Home)</onfocus>
 		</definition>
 	</include>
 	<include name="WndHadesSpeaker">

@@ -1749,8 +1749,8 @@ msgid "Analyser look: put in the skin in use"
 msgstr "Elemző kinézete: a használt skinbe"
 
 msgctxt "#32091"
-msgid "Analyser look: remove from the skin"
-msgstr "Elemző kinézete: eltávolítás a skinből"
+msgid "Analyser look: remove from the skin (before turning the add-on off)"
+msgstr "Elemző kinézete: eltávolítás a skinből (az addon kikapcsolása előtt)"
 
 msgctxt "#32092"
 msgid "Analyser look put in %s (press again after changing the colours)"
@@ -1763,6 +1763,10 @@ msgstr "A(z) %s skin mappája nem írható (rendszerskin). Használj egy általa
 msgctxt "#32094"
 msgid "Analyser look removed from %s"
 msgstr "Az elemző kinézete eltávolítva a(z) %s skinből"
+
+msgctxt "#32170"
+msgid "Press this before turning the add-on off or removing it. Without it the files that the add-on put in the skin stay there, and the player information and the video analyser of Hades stay empty."
+msgstr "Az addon kikapcsolása vagy eltávolítása előtt nyomd meg. Enélkül az addon által a skinbe tett fájlok ottmaradnak, és a Hades lejátszási infója és videóelemzője üres marad."
 
 msgctxt "#32095"
 msgid "Analyser at the bottom, also where Hades puts it at the top (put it in the skin again after changing)"

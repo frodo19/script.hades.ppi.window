@@ -24,7 +24,8 @@ FORWARD = {12: 'PlayerControl(Play)', 13: 'PlayerControl(Stop)', 79: 'PlayerCont
 # the stops of the analyser (CGUIDialogHadesScopes::Step()) and the builtins that choose them
 STOPS = (('light', '', 'PlayerControl(HadesScopesLight)'), ('wave', 'rgb', 'PlayerControl(HadesScopesRGB)'),
          ('wave', 'apart', 'PlayerControl(HadesScopesParade)'), ('colours', '', 'PlayerControl(HadesScopesColours)'),
-         ('film', '', 'PlayerControl(HadesScopesFilm)'), ('all', '', 'PlayerControl(HadesScopesAll)'))
+         ('film', '', 'PlayerControl(HadesScopesFilm)'), ('all', '', 'PlayerControl(HadesScopesAll)'),
+         ('sound', '', 'PlayerControl(HadesScopesSound)'))
 CORNER = 'videoplayer.hadesscopescorner'
 LAST = 'videoplayer.hadesscopeslast'  # "view,size,paint"
 SIZES = ('small', 'normal', 'large')
@@ -37,6 +38,11 @@ def log(text):
 
 def _visible():
     return xbmc.getCondVisibility('Window.IsVisible(hadesscopes)')
+
+
+def _inroom():
+    """In the room of the Sound view the core takes the arrows and OK itself (turn, tilt, next speaker), so this window must not be open."""
+    return bool(_label('hades.scopes.sound.inroom'))
 
 
 def _label(name):
@@ -174,6 +180,16 @@ class Keys(xbmcgui.WindowXMLDialog):
     def onAction(self, action):
         a = action.getId()
         log('action %s' % a)
+        if _inroom() and _visible():
+            # in the room the core takes the arrows, OK and Back itself, but only as actions (a keymap may give Up/Down other jobs) and
+            # only when no modal window is open: this window passes each of them on and comes back
+            name = {LEFT: 'Left', RIGHT: 'Right', UP: 'Up', DOWN: 'Down'}.get(a) or ('Select' if a in SELECT else 'Back' if a in BACK else '')
+            if name:
+                log('in the room: %s' % name)
+                self.send = 'room:' + name
+                self.over = True
+                self.close()
+                return
         if a in BACK:
             self.over = True
             if _visible():
@@ -207,9 +223,11 @@ def run(path):
             del w
             if not send:
                 break
-            xbmc.sleep(200)  # (the window is gone for the core only a moment after it returned)
+            room = send.startswith('room:')
+            send = send[5:] if room else send
+            xbmc.sleep(120 if room else 200)  # (the window is gone for the core only a moment after it returned)
             xbmc.executebuiltin('Action(%s,fullscreenvideo)' % send, True)
-            xbmc.sleep(150)
+            xbmc.sleep(200 if room else 450)  # (the room opens a moment after its key)
             if not _visible() or not xbmc.getCondVisibility('Player.HasVideo') or home.getProperty('hades_ppi_window.open'):
                 break
     finally:

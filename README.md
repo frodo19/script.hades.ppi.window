@@ -4,7 +4,8 @@ A Kodi add-on that opens the [LibreELEC Hades](https://github.com/hadesdevls/Lib
 panel as a window of its own, so it looks the same in every skin. The panel itself needs no Hades or skin file; the
 optional [skin install](#skin-install) adds the video analyser look, the brightness graph and the fonts.
 
-Tested on LibreELEC Hades (Kodi 22) with the skins Arctic Fuse 3, Estuary MOD V6 and an Arctic Zephyr Resurrection mod, and
+Version 3.1.0 follows LibreELEC Hades 3.1.0 (the add-on version is aligned to the Hades version).
+Tested on LibreELEC Hades 3.1 (Kodi 22) with the skins Arctic Fuse 3, Estuary MOD V6 and an Arctic Zephyr Resurrection mod, and
 on the stock Estuary (without the skin install, which a system skin does not allow).
 
 <p>
@@ -43,6 +44,11 @@ again after an update of the add-on and in every skin you switch to.
 | `hppi-Inter-*.ttf` and `hppi_font*` entries in the skin's `Font.xml` | Kodi does not load the add-on's own fonts for its window, it resolves font names in the skin. Without them the window uses the skin's fonts, and the layout differs from skin to skin. |
 
 A skin file that was there before is kept next to the new one as `*.hppi-backup`; **remove** in the same category restores it and takes the fonts and the `Font.xml` entries out. Keymap files are never touched.
+
+**Before you turn the add-on off or uninstall it, press *remove* in the same category.** Kodi does not run any add-on code
+then, so the files stay in the skin: the emptied `DialogHadesPlayerInfo.xml` makes the Hades player information blank and
+`DialogHadesScopes.xml` leaves the video analyser empty in that skin until the files are removed by hand (or the add-on is
+turned on and *remove* is pressed).
 
 **Where it does not work:** the folder of a system skin is read-only, for example the stock Estuary of LibreELEC. The button
 then shows a message and changes nothing. Skins you installed yourself work. Without the skin install the analyser has the
